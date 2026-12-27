@@ -20,7 +20,13 @@ function mezclar(l) {
   }
   return a;
 }
-const cita = r => `<button type="button" class="cita" data-regla="${esc(r)}">${esc(r)}</button>`;
+// Nombre completo de una referencia: siempre dice de qué norma es
+function nombreRegla(r) {
+  if (r === "EM010-A") return "EM.010, anexo";
+  if (r.startsWith("EM010-")) return "EM.010, art. " + r.slice(6);
+  return "CNE " + r;
+}
+const cita = r => `<button type="button" class="cita" data-regla="${esc(r)}">${esc(nombreRegla(r))}</button>`;
 // **negrita** y [[050-104(3)]]
 const fmt = s =>
   esc(s)

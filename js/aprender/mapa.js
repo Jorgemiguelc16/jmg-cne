@@ -35,7 +35,7 @@ function verMapa(v, s, modo) {
   let fichas = mezclar(m.nodos.filter(n => huecos.has(n.id))),
     ficha = null,
     errores = 0;
-  v.innerHTML = `<div class="ancho"><h1>Mapa conceptual</h1><p class="suave">${
+  v.innerHTML = `<div class="ancho">${cabeceraSeccion(s, "mapa")}<p class="suave">${
     completar
       ? "Elige un concepto y tócalo en el hueco donde va. Guíate por las flechas."
       : "Toca un concepto para ver qué significa y con qué se relaciona."

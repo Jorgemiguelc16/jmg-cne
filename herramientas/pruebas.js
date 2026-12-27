@@ -7,9 +7,10 @@ const html = fs.readFileSync(path.join(RAIZ, "index.html"), "utf8"),
   js = [...html.matchAll(/<script src="(.+?)"/g)].map(m => m[1]),
   // todo lo que no toca la pantalla, en el orden de index.html
   datos = js.filter(f => /base|calculo|contenido/.test(f)).map(f => fs.readFileSync(path.join(RAIZ, f), "utf8"));
-const X = new Function("module", datos.join("\n") + "\nreturn {SECCIONES,Demanda:Demanda,num,leerNum,avanzar};")(
-  undefined
-);
+const X = new Function(
+  "module",
+  datos.join("\n") + "\nreturn {SECCIONES,NORMAS,GRUPOS_NORMAS,Demanda:Demanda,num,leerNum,avanzar};"
+)(undefined);
 let n = 0,
   mal = 0;
 const prueba = (t, f) => {
@@ -73,7 +74,7 @@ prueba("repaso espaciado", () => {
 });
 for (const s of X.SECCIONES.filter(s => s.lecciones)) {
   const lec = new Set(s.lecciones.map(l => l.id)),
-    citas = [...JSON.stringify(s.lecciones).matchAll(/\[\[(\d{3}-[^\[\]"]+)\]\]/g)].map(m => m[1]),
+    citas = [...JSON.stringify(s.lecciones).matchAll(/\[\[((?:\d{3}|EM010)-[^\[\]"]+)\]\]/g)].map(m => m[1]),
     items = [...s.preguntas, ...s.casos];
   s.mapa.nodos.forEach(x => citas.push(...x.r));
   s.preguntas.forEach(p => citas.push(p.r));
@@ -99,7 +100,9 @@ for (const s of X.SECCIONES.filter(s => s.lecciones)) {
     });
   for (const c of new Set(citas))
     prueba("cita " + c, () => {
-      const r = s.reglas.find(r => c.startsWith(r.id));
+      const r = X.SECCIONES.flatMap(q => q.reglas).find(
+        r => c.startsWith(r.id) && /^($|[(.])/.test(c.slice(r.id.length))
+      );
       assert.ok(r, "no existe la regla");
       const ruta = c.slice(r.id.length);
       assert.ok(!ruta || r.p.some(p => p.r === ruta), "no existe la subregla");
@@ -109,6 +112,21 @@ for (const s of X.SECCIONES.filter(s => s.lecciones)) {
     s.mapa.lazos.forEach(([a, b]) => assert.ok(ids.has(a) && ids.has(b), a + b));
   });
 }
+prueba("biblioteca", () => {
+  const g = new Set(X.GRUPOS_NORMAS.map(x => x.id)),
+    dir = path.join(RAIZ, "..", "jmg-electric", "codigos aplicados");
+  assert.strictEqual(new Set(X.NORMAS.map(x => x.id)).size, X.NORMAS.length);
+  for (const x of X.NORMAS) {
+    assert.ok(g.has(x.g) && x.partes.length, x.id);
+    x.partes.forEach(([id, t, pag]) => assert.ok(id && t && pag >= 0 && pag <= x.pags, `${x.id} ${id}: página ${pag}`));
+    if (fs.existsSync(dir)) assert.ok(fs.existsSync(path.join(dir, x.archivo)), "no está " + x.archivo);
+  }
+  for (const s of X.SECCIONES)
+    assert.ok(
+      X.NORMAS.find(x => x.id === s.norma).partes.some(p => p[0] === s.id),
+      s.id + " no está en su norma"
+    );
+});
 js.forEach(f => prueba("existe " + f, () => assert.ok(fs.existsSync(path.join(RAIZ, f)))));
 console.log(mal ? `${mal} de ${n} pruebas fallaron` : `${n} pruebas correctas`);
 process.exit(mal ? 1 : 0);

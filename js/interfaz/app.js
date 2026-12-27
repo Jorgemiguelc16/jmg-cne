@@ -1,4 +1,5 @@
-/* Navegación por la dirección: #inicio, #s/050, #s/050/l1, #m/050, #m/050/completar, #p/050/mixta, #normas */
+/* Navegación por la dirección: #inicio, #normas, #n/cne (norma), #s/050 (sección), #s/050/l1 (lección), #m/050 (mapa),
+   #t/050 (texto), #p/050/mixta (práctica), #p/todo/repaso, #repaso, #buscar, #progreso */
 const ir = r => {
   if (location.hash === "#" + r) mostrar();
   else location.hash = r;
@@ -8,8 +9,9 @@ function dibujarLateral() {
     rep = pendientes().length;
   const a = (r, i, t, si = h === r, n = 0) =>
     `<a href="#${r}"${si ? ' aria-current="page"' : ""}>${ico(i)}<span>${t}</span>${n ? `<b class="cuenta">${n}</b>` : ""}</a>`;
+  const enNormas = /^(normas|n\/|s\/|m\/|t\/|p\/)/.test(h) && !h.endsWith("/repaso");
   $("#lateral").innerHTML =
-    `<a class="marca" href="#inicio" aria-label="JMG CNE, inicio">${ico("rayo")}</a>${a("inicio", "inicio", "Inicio")}${a("s/050", "libro", "Lecciones", h.startsWith("s/"))}${a("m/050", "mapa", "Mapa", h.startsWith("m/"))}${a("p/050/mixta", "practica", "Práctica", /^p\/050\/(?!casos|repaso)/.test(h))}${a("p/050/casos", "calculo", "Casos")}${a("p/050/repaso", "repaso", "Repaso", h === "p/050/repaso", rep)}${a("normas", "buscar", "Norma")}${a("progreso", "progreso", "Progreso")}`;
+    `<a class="marca" href="#inicio" aria-label="JMG CNE, inicio">${ico("rayo")}</a>${a("inicio", "inicio", "Inicio")}${a("normas", "libro", "Normas", enNormas)}${a("repaso", "repaso", "Repaso", h === "repaso" || h.endsWith("/repaso"), rep)}${a("buscar", "buscar", "Buscar")}${a("progreso", "progreso", "Progreso")}`;
   dibujarBarra();
 }
 // Barra superior: racha, meta del día y tema
@@ -37,11 +39,17 @@ function mostrar() {
     s = seccion(id);
   $("#regla").hidden = true;
   dibujarLateral();
-  if (p === "normas") verNormas(v);
+  if (s) actual(s.id);
+  if (p === "normas") {
+    verBiblioteca(v);
+  } else if (p === "n" && norma(id)) verNorma(v, norma(id));
+  else if (p === "repaso") verRepaso(v);
+  else if (p === "buscar") verBuscar(v);
   else if (p === "progreso") verProgreso(v);
-  else if (p === "s" && s?.lecciones) x ? verLeccion(v, s, x) : verSeccion(v, s);
-  else if (p === "m" && s?.mapa) verMapa(v, s, x);
-  else if (p === "p" && s?.preguntas) verPractica(v, s, x || "mixta");
+  else if (p === "s" && s) x ? verLeccion(v, s, x) : verSeccion(v, s);
+  else if (p === "m" && s) verMapa(v, s, x);
+  else if (p === "t" && s) verBuscar(v, s);
+  else if (p === "p" && (s || id === "todo")) verPractica(v, s, s ? x || "mixta" : "repaso");
   else verInicio(v);
   if (Almacen.falla)
     v.insertAdjacentHTML(
@@ -49,6 +57,8 @@ function mostrar() {
       '<p class="aviso">El navegador no deja guardar tu progreso. Revisa que no estés en modo privado.</p>'
     );
   v.scrollTop = 0;
+  // #normas/seguridad abre la biblioteca en ese tema
+  if (p === "normas" && id) $("#g-" + id)?.scrollIntoView();
 }
 document.addEventListener("click", e => {
   const r = e.target.closest("[data-regla]");

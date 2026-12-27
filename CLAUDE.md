@@ -21,10 +21,17 @@ Página estática (HTML/CSS/JS sin framework ni compilación), con el mismo orde
 | `js/interfaz/`    | inicio, progreso, menú y navegación                                                              |
 | `herramientas/`   | servidor local (puerto 5190), extractor y pruebas                                               |
 
+## Orden del contenido
+
+Norma → sección → lecciones, mapa, práctica, casos y texto. `js/contenido/normas.js` es la biblioteca (todas las normas y su
+índice con páginas del PDF); `js/base/indice.js`, las secciones que ya se pueden estudiar. Toda cita dice de qué norma es
+(`nombreRegla` en `util.js`): `050-104(3)` es CNE y `EM010-7.1` es EM.010.
+
 ## Agregar una sección
 
-1. Agregarla a `SECCIONES` en `herramientas/extraer-reglas.js`, extraer y contrastar con el PDF.
+1. CNE: agregarla a `SECCIONES` en `herramientas/extraer-reglas.js`, extraer y contrastar con el PDF. Otra norma: un extractor
+   propio, como `extraer-em010.js`.
 2. Revisar el Anexo B, las tablas citadas y las modificatorias (la RM 175-2008 cambia 010, 020, 060, 120, 380 y el Diagrama 1).
-3. Crear `js/contenido/sNNN/`, cargarla en `index.html` e `indice.js`. Hoy la barra lateral y el inicio apuntan a la 050:
-   generalizarlos con la segunda sección.
-4. `npm test`.
+3. Crear su carpeta en `js/contenido/`, cargarla en `index.html` y en `indice.js` con el mismo id que su parte en `normas.js`.
+4. La NTP 399.010-1 tiene derechos reservados (INACAL): explicar con palabras propias, no publicar su texto.
+5. `npm test`.

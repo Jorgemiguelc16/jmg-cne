@@ -5,9 +5,10 @@ const http = require("http"),
   path = require("path");
 const RAIZ = path.join(__dirname, ".."),
   PUERTO = 5190;
-const NORMAS = {
-  "/normas/cne.pdf": path.join(RAIZ, "..", "jmg-electric", "codigos aplicados", "CNE - 2006.pdf")
-};
+const { NORMAS: LISTA } = require("../js/contenido/normas.js");
+const NORMAS = Object.fromEntries(
+  LISTA.map(n => [`/normas/${n.id}.pdf`, path.join(RAIZ, "..", "jmg-electric", "codigos aplicados", n.archivo)])
+);
 const TIPOS = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",

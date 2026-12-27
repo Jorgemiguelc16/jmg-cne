@@ -1,43 +1,93 @@
-/* Inicio y portada de la sección */
+/* Inicio, portada de la sección y pantalla de repaso */
 const dominio = (s, l) => {
   const it = itemsDe(s).filter(p => !l || p.l === l);
   return [it.filter(p => Almacen.dominada(p.id)).length, it.length];
 };
 const barra = (d, t) => `<div class="barra"><i style="width:${t ? (d / t) * 100 : 0}%"></i></div>`;
+const leida = (s, l) => !!Almacen.d.lecciones[s.id + "-" + l.id];
+// Sección en curso: la última que se abrió
+const CLAVE_ACTUAL = "jmg-cne-actual";
+function actual(id) {
+  try {
+    if (id) localStorage.setItem(CLAVE_ACTUAL, id);
+    return seccion(localStorage.getItem(CLAVE_ACTUAL)) || SECCIONES[0];
+  } catch (e) {
+    return SECCIONES[0];
+  }
+}
+// Tabla «qué repasar»: una fila por norma y sección
+const tablaRepaso = () =>
+  `<ul class="partes repasar">${SECCIONES.map(s => {
+    const [d, t] = dominio(s),
+      r = pendientes(s).length,
+      n = s.lecciones.filter(l => leida(s, l)).length;
+    return `<li class="abierta"><span class="medio"><strong>${esc(s.rotulo)}</strong><span>${esc(s.t)}</span></span><span class="av"><small>${n} de ${s.lecciones.length} lecciones, ${d} de ${t} dominados</small>${barra(d, t)}</span>${
+      r
+        ? `<a class="btn fuerte" href="#p/${s.id}/repaso">Repasar ${r}</a>`
+        : `<a class="btn" href="#s/${s.id}">${n ? "Continuar" : "Empezar"}</a>`
+    }</li>`;
+  }).join("")}</ul>`;
 function verInicio(v) {
-  const s = seccion("050"),
-    rep = pendientes().length,
-    leida = l => Almacen.d.lecciones[s.id + "-" + l.id],
-    sig = s.lecciones.find(l => !leida(l)),
-    n = s.lecciones.filter(leida).length,
-    modo = (h, i, t, x) => `<a class="modo" href="#${h}">${ico(i)}<strong>${t}</strong><span>${x}</span></a>`,
+  const s = actual(),
+    sig = s.lecciones.find(l => !leida(s, l)),
+    n = s.lecciones.filter(l => leida(s, l)).length,
+    rep = pendientes(s).length,
     foto = (l, f, t, x) =>
       `<a class="foto" href="#s/050/${l}"><img src="img/${f}.jpg" alt="" loading="lazy"><div><strong>${t}</strong><span>${x}</span></div></a>`;
-  v.innerHTML = `<section class="hero"><div><h1>${sig ? esc(sig.t) : "Terminaste las lecciones de la Sección 050"}</h1>
+  v.innerHTML = `<section class="hero"><div><span class="hero-norma">${esc(s.rotulo)}</span><h1>${sig ? esc(sig.t) : "Terminaste estas lecciones"}</h1>
       <p>${sig ? esc(sig.min) : "Ahora toca practicar hasta dominarlas."}</p>
-      <div class="fila"><a class="btn oro" href="#${sig ? "s/050/" + sig.id : "p/050/mixta"}">${sig ? (n ? "Continuar con la lección " + (n + 1) : "Empezar desde cero") : "Práctica mixta"} ${ico("flecha")}</a><a class="btn claro" href="#s/050">Ver todas las lecciones</a></div>
+      <div class="fila"><a class="btn oro" href="#${sig ? `s/${s.id}/${sig.id}` : `p/${s.id}/mixta`}">${sig ? (n ? "Continuar con la lección " + (s.lecciones.indexOf(sig) + 1) : "Empezar desde cero") : "Práctica mixta"} ${ico("flecha")}</a><a class="btn claro" href="#normas">Elegir otra norma</a></div>
       <div class="hero-av">${barra(n, s.lecciones.length)}<span>${n} de ${s.lecciones.length} lecciones leídas</span></div></div></section>
-    <section class="sesion-hoy"><div><h2>¿Cuánto tiempo tienes hoy?</h2><p class="suave">${rep ? `Empieza por ${rep === 1 ? "la pregunta que te toca" : `las ${rep} preguntas que te toca`} repasar y sigue con ejercicios nuevos.` : "Arma una práctica con ejercicios nuevos y los que ya te toca repasar."}</p></div>
-      <div class="fila">${[10, 20, 30].map(m => `<a class="btn tiempo" href="#p/050/min${m}"><b>${m}</b> min</a>`).join("")}</div></section>
-    <h2>Elige cómo aprender</h2><div class="modos">${modo("s/050", "libro", "Lecciones", "Desde cero, con esquemas y ejemplos resueltos")}${modo("m/050", "mapa", "Mapa conceptual", "Explora las relaciones o completa lo borrado")}${modo("p/050/mixta", "practica", "Práctica mixta", "Alternativas, relacionar, ordenar y más")}${modo("p/050/casos", "calculo", "Casos con cálculo", "Números distintos y solución paso a paso")}</div>
-    <h2>Aprende con un proyecto en mente</h2><div class="fotos">${foto("l6", "proy-vivienda", "Vivienda unifamiliar", "Regla 050-200")}${foto("l7", "proy-edificio", "Edificio de departamentos", "Regla 050-202")}${foto("l8", "proy-oficinas", "Oficinas, escuelas y hoteles", "Reglas 050-204 a 050-210")}</div>
-    <h2>Tu ruta por el Código</h2><ol class="ruta">${SECCIONES.map(x => {
-      const c = `<b>${x.id}</b><span>${esc(x.t)}</span>`;
-      return x.lecciones
-        ? `<li class="lista"><a href="#s/${x.id}">${c}<em>Disponible</em></a></li>`
-        : `<li><div>${c}<em>En preparación</em></div></li>`;
-    }).join("")}</ol>`;
+    <h2>Qué repasar, por norma</h2>${tablaRepaso()}
+    <section class="sesion-hoy"><div><h2>¿Cuánto tiempo tienes hoy?</h2><p class="suave">Práctica de ${esc(s.rotulo)}. ${rep ? "Empieza por lo que te toca repasar y sigue con ejercicios nuevos." : "Sigue el orden de las lecciones."}</p></div>
+      <div class="fila">${[10, 20, 30].map(m => `<a class="btn tiempo" href="#p/${s.id}/min${m}"><b>${m}</b> min</a>`).join("")}</div></section>
+    <h2>Tus normas, por tema</h2><div class="modos">${GRUPOS_NORMAS.map(
+      g =>
+        `<a class="modo" href="#normas/${g.id}"><strong>${esc(g.t)}</strong><span>${NORMAS.filter(x => x.g === g.id)
+          .map(x => esc(x.corto))
+          .join(", ")}</span></a>`
+    ).join("")}</div>
+    <h2>Demanda según tu proyecto</h2><div class="fotos">${foto("l6", "proy-vivienda", "Vivienda unifamiliar", "CNE 050-200")}${foto("l7", "proy-edificio", "Edificio de departamentos", "CNE 050-202")}${foto("l8", "proy-oficinas", "Oficinas, escuelas y hoteles", "CNE 050-204 a 050-210")}</div>`;
 }
 const listaLecciones = s =>
   `<ol class="lista-lec">${s.lecciones
     .map((l, i) => {
       const [d, t] = dominio(s, l.id),
-        h = Almacen.d.lecciones[s.id + "-" + l.id];
+        h = leida(s, l);
       return `<li class="${h ? "hecha" : ""}"><a href="#s/${s.id}/${l.id}"><span class="n">${h ? ico("listo") : i + 1}</span><span class="cuerpo"><strong>${esc(l.t)}</strong><span class="suave">${esc(l.min)}</span></span><span class="dom suave">${d} de ${t} dominados${barra(d, t)}</span></a></li>`;
     })
     .join("")}</ol>`;
+// Cabecera común de una sección: de qué norma es y sus formas de estudio
+function cabeceraSeccion(s, activa) {
+  const n = norma(s.norma),
+    r = pendientes(s).length,
+    p = (id, h, i, t) => `<a href="#${h}"${id === activa ? ' aria-current="page"' : ""}>${ico(i)}${t}</a>`;
+  return `<a class="volver" href="#n/${n.id}">${ico("atras")} ${esc(n.corto)}</a><h1>${s.id === n.id ? "" : s.id + ". "}${esc(s.t)}</h1>
+    <nav class="pestanas" aria-label="Formas de estudiar esta sección">${p("lec", "s/" + s.id, "libro", "Lecciones")}${p("mapa", "m/" + s.id, "mapa", "Mapa")}${p("mixta", `p/${s.id}/mixta`, "practica", "Práctica")}${p("casos", `p/${s.id}/casos`, "calculo", "Casos con cálculo")}${p("rep", `p/${s.id}/repaso`, "repaso", `Repaso${r ? ` (${r})` : ""}`)}${p("texto", "t/" + s.id, "buscar", "Texto de la norma")}</nav>`;
+}
 function verSeccion(v, s) {
-  const [d, t] = dominio(s);
-  v.innerHTML = `<section class="hero baja"><div><h1>${esc(s.t)}</h1><p>Sección ${s.id} del Código Nacional de Electricidad - Utilización</p>
-    <ul class="cifras"><li><b>${s.lecciones.length}</b> lecciones</li><li><b>${s.preguntas.length}</b> preguntas</li><li><b>${s.casos.length}</b> tipos de casos</li><li><b>${Math.round((100 * d) / t)} %</b> dominado</li></ul></div></section>${listaLecciones(s)}`;
+  v.innerHTML = `${cabeceraSeccion(s, "lec")}<p class="suave">${s.lecciones.length} lecciones, ${s.preguntas.length} preguntas y ${s.casos.length} tipos de casos con cálculo.</p>${listaLecciones(s)}`;
+}
+// Repaso general: por norma, y las reglas que más se fallan
+function verRepaso(v) {
+  const tot = pendientes().length,
+    fallas = {};
+  for (const s of SECCIONES)
+    for (const p of itemsDe(s)) {
+      const x = Almacen.d.items[p.id];
+      if (!x || !x.mal || Almacen.dominada(p.id)) continue;
+      const r = p.r || p.gen().r;
+      fallas[r] = fallas[r] || { n: 0, l: `s/${s.id}/${p.l}`, t: s.lecciones.find(l => l.id === p.l).t };
+      fallas[r].n += x.mal;
+    }
+  const peor = Object.entries(fallas)
+    .sort((a, b) => b[1].n - a[1].n)
+    .slice(0, 8);
+  v.innerHTML = `<h1>Qué repasar</h1><p class="bajada">${tot ? `Hoy te ${tot === 1 ? "toca 1 pregunta" : `tocan ${tot} preguntas`}, separadas por norma.` : "Hoy no tienes repasos pendientes."}</p>${tablaRepaso()}
+    ${tot ? `<p><a class="btn" href="#p/todo/repaso">Repasar todas las normas juntas</a></p>` : ""}
+    <h2>Reglas que más fallas</h2>${
+      peor.length
+        ? `<ul class="partes">${peor.map(([r, x]) => `<li><span class="medio"><span>${cita(r)}</span><small>${esc(x.t)}</small></span><span class="pag">${x.n} error${x.n === 1 ? "" : "es"}</span><a class="btn" href="#${x.l}">Ver lección</a></li>`).join("")}</ul>`
+        : "<p>Aquí aparecerán las reglas exactas, con su norma, cuando falles alguna pregunta.</p>"
+    }`;
 }

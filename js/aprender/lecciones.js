@@ -19,7 +19,7 @@ function verLeccion(v, s, id) {
   if (!l) return ir("s/" + s.id);
   const ant = s.lecciones[i - 1],
     sig = s.lecciones[i + 1];
-  v.innerHTML = `<div class="hoja"><a class="volver" href="#s/${s.id}">${ico("atras")} Sección ${s.id}</a>
+  v.innerHTML = `<div class="hoja"><a class="volver" href="#s/${s.id}">${ico("atras")} ${esc(s.rotulo)}</a>
     <div class="pasos-lec" aria-label="Lección ${i + 1} de ${s.lecciones.length}">${s.lecciones
       .map(x => `<i class="${x.id === id ? "aqui" : Almacen.d.lecciones[s.id + "-" + x.id] ? "hecha" : ""}"></i>`)
       .join("")}</div>

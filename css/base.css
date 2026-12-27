@@ -1,0 +1,238 @@
+/* Estructura general, barra lateral, botones y panel de la norma */
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  display: flex;
+  height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.6 "IBM Plex Sans",
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--g-carga);
+  outline-offset: 2px;
+}
+main:focus {
+  outline: none;
+}
+h1 {
+  font-size: 28px;
+  line-height: 1.2;
+  margin: 0 0 6px;
+  text-wrap: balance;
+}
+h2 {
+  font-size: 19px;
+  margin: 30px 0 10px;
+}
+.suave {
+  color: var(--muted);
+}
+#lateral {
+  width: 250px;
+  flex: none;
+  background: var(--lat);
+  color: var(--lat-ink);
+  padding: 20px 12px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+#lateral .marca {
+  font-weight: 700;
+  font-size: 20px;
+  padding: 0 10px 16px;
+}
+#lateral .marca span {
+  color: var(--gold);
+}
+#lateral a,
+#lateral button,
+#lateral .pronto {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--lat-ink);
+  text-decoration: none;
+  font-size: 15px;
+  line-height: 1.35;
+}
+#lateral a:hover,
+#lateral button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+#lateral a[aria-current] {
+  background: var(--gold);
+  color: #1d2228;
+  font-weight: 600;
+}
+#lateral .grupo {
+  padding: 18px 10px 4px;
+  font-size: 13px;
+  color: var(--lat-muted);
+}
+#lateral .pronto {
+  color: var(--lat-muted);
+}
+#lateral .pie {
+  margin-top: auto;
+  padding-top: 16px;
+}
+#vista {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  padding: 32px 40px 60px;
+}
+#vista > * {
+  max-width: 900px;
+  margin-inline: auto;
+}
+#vista > .ancho {
+  max-width: 1180px;
+}
+.btn {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 7px;
+  padding: 9px 16px;
+  text-decoration: none;
+  color: var(--ink);
+  display: inline-block;
+}
+.btn:hover {
+  border-color: var(--muted);
+}
+.btn.fuerte {
+  background: var(--btn);
+  color: var(--btn-ink);
+  border-color: var(--btn);
+  font-weight: 600;
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.fila {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.cita {
+  border: 0;
+  border-bottom: 1px dashed currentColor;
+  background: none;
+  padding: 0;
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px 24px;
+}
+.barra {
+  height: 8px;
+  background: var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.barra i {
+  display: block;
+  height: 100%;
+  background: var(--g-carga);
+}
+.aviso {
+  background: var(--mal-bg);
+  color: var(--mal);
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+#regla {
+  width: 400px;
+  flex: none;
+  background: var(--panel);
+  border-left: 1px solid var(--line);
+  overflow: auto;
+  padding: 20px 22px 40px;
+  font-size: 15px;
+}
+#regla header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: start;
+}
+#regla h2 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.35;
+}
+.norma p {
+  margin: 0;
+  padding: 5px 8px;
+  border-radius: 5px;
+  display: flex;
+  gap: 8px;
+}
+.norma p b {
+  color: var(--accent);
+  flex: none;
+}
+.norma .n2 {
+  margin-left: 20px;
+}
+.norma .n3 {
+  margin-left: 40px;
+}
+.norma .n4 {
+  margin-left: 60px;
+}
+.norma .aqui {
+  background: var(--soft);
+}
+@media (max-width: 1250px) {
+  #regla {
+    position: fixed;
+    inset: 0 0 0 auto;
+    max-width: 100%;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.3);
+  }
+}
+@media (max-width: 760px) {
+  body {
+    display: block;
+    height: auto;
+  }
+  #lateral {
+    width: auto;
+  }
+  #vista {
+    padding: 24px 16px 60px;
+  }
+}

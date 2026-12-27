@@ -1,0 +1,73 @@
+/* Sesiones de práctica: por lección, mixta, casos con cálculo y repaso de lo que toca hoy */
+const itemsDe = s => [...s.preguntas, ...s.casos];
+const pendientes = () =>
+  SECCIONES.filter(s => s.lecciones)
+    .flatMap(itemsDe)
+    .filter(p => Almacen.pendiente(p.id));
+function armarSesion(tipo, s) {
+  if (tipo === "repaso") return mezclar(pendientes()).slice(0, 15);
+  if (tipo === "casos") return mezclar(s.casos).slice(0, 6);
+  if (tipo === "mixta") return mezclar([...mezclar(s.preguntas).slice(0, 9), ...mezclar(s.casos).slice(0, 3)]);
+  return [...mezclar(s.preguntas.filter(p => p.l === tipo)), ...s.casos.filter(p => p.l === tipo)];
+}
+function verPractica(v, s, tipo) {
+  const lista = armarSesion(tipo, s),
+    fallas = [];
+  let i = 0;
+  if (!lista.length) {
+    v.innerHTML = `<h1>No hay repasos para hoy</h1><p>Las preguntas que respondas volverán aquí cuando toque: al día siguiente, a los 3 días, a los 7 y así. Las que falles vuelven el mismo día.</p><a class="btn fuerte" href="#p/050/mixta">Hacer una práctica mixta</a>`;
+    return;
+  }
+  const fin = () => {
+    const bien = lista.length - fallas.length;
+    v.innerHTML = `<h1>${bien} de ${lista.length} correctas</h1>${
+      fallas.length
+        ? `<p>Repasa estas reglas. Las preguntas falladas ya están en tu repaso de hoy.</p><ul>${fallas.map(f => `<li>${esc(f.q)} ${cita(f.r)}</li>`).join("")}</ul>`
+        : "<p>Sin errores. Estas preguntas volverán en unos días para fijarlas.</p>"
+    }<div class="fila"><button class="btn fuerte" id="otra">Practicar de nuevo</button><a class="btn" href="#inicio">Volver al inicio</a></div>`;
+    $("#otra").onclick = () => verPractica(v, s, tipo);
+    dibujarLateral();
+  };
+  const paso = () => {
+    const it = lista[i],
+      p = it.gen ? { ...it, ...it.gen(), k: "num" } : it;
+    v.innerHTML = `<p class="suave">Pregunta ${i + 1} de ${lista.length}</p><div class="barra"><i style="width:${(i / lista.length) * 100}%"></i></div>
+      <form id="f"><p class="pregunta">${esc(p.q)}</p><div id="caja"></div><div id="res" aria-live="polite"></div><button class="btn fuerte" id="seguir" disabled>Comprobar</button></form>`;
+    let hecho = false;
+    const b = $("#seguir"),
+      // op, vf y rel marcan colores al revisar: el botón se habilita por el estado, sin revisar
+      completo = () =>
+        p.k === "num"
+          ? !Number.isNaN(leerNum($("#caja input").value))
+          : $$('#caja .op[aria-pressed="true"]').length >=
+            (p.k === "rel" ? 2 * p.o.length : p.k === "ord" ? p.o.length : 1),
+      revisar = EJERCICIOS[p.k]($("#caja"), p, () => (b.disabled = !completo()));
+    $$("#caja .op").forEach(x => (x.type = "button"));
+    $("#f").onsubmit = e => {
+      e.preventDefault();
+      if (hecho) {
+        i++;
+        return i < lista.length ? paso() : fin();
+      }
+      const bien = revisar(true);
+      if (bien === null) return;
+      hecho = true;
+      Almacen.responder(it.id, bien);
+      if (!bien) fallas.push(p);
+      $$("#caja .op").forEach(x => (x.disabled = true));
+      const sol =
+        p.k === "num"
+          ? `<p>Respuesta: <strong>${num(p.v, 1)} ${esc(p.u)}</strong></p><ol class="pasos">${p.pasos.map(x => `<li>${esc(x)}</li>`).join("")}</ol>`
+          : `${!bien && p.k === "rel" ? `<ul>${p.o.map(([x, y]) => `<li>${esc(x)}: <strong>${esc(y)}</strong></li>`).join("")}</ul>` : ""}${
+              !bien && p.k === "ord" ? `<ol>${p.o.map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : ""
+            }<p>${esc(p.e)}</p>`;
+      $("#res").innerHTML =
+        `<div class="resultado ${bien ? "bien" : "mal"}"><h3>${bien ? "Correcto" : "No es correcto"}</h3>${sol}<p>Regla ${cita(p.r)}</p></div>`;
+      b.textContent = i + 1 < lista.length ? "Siguiente" : "Ver resultado";
+      b.focus();
+      b.scrollIntoView({ block: "nearest" });
+    };
+    if (p.k === "num") $("#caja input").focus();
+  };
+  paso();
+}

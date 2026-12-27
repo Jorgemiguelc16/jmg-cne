@@ -1,0 +1,34 @@
+/* Ayudas comunes */
+const $ = (s, d = document) => d.querySelector(s),
+  $$ = (s, d = document) => [...d.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+// Número al estilo del Código: espacio en los miles y coma decimal
+function num(x, dec = 0) {
+  const [e, d] = Math.abs(x).toFixed(dec).split(".");
+  return (x < 0 ? "−" : "") + e.replace(/\B(?=(\d{3})+$)/g, "\u00a0") + (d && +d ? "," + d.replace(/0+$/, "") : "");
+}
+// Lee lo que escribe el usuario: «11 550», «52,5» o «52.5»
+function leerNum(s) {
+  const t = String(s).replace(/\s/g, "").replace(",", ".");
+  return /^-?\d+(\.\d+)?$/.test(t) ? +t : NaN;
+}
+function mezclar(l) {
+  const a = [...l];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+const cita = r => `<button type="button" class="cita" data-regla="${esc(r)}">${esc(r)}</button>`;
+// **negrita** y [[050-104(3)]]
+const fmt = s =>
+  esc(s)
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\[\[(.+?)\]\]/g, (_, r) => cita(r));
+const sinTildes = s =>
+  s
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+if (typeof module !== "undefined") module.exports = { num, leerNum, mezclar, fmt, sinTildes };

@@ -1,0 +1,272 @@
+/* Inicio, lecciones, mapa conceptual y ejercicios */
+.lista-lec {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.lista-lec li + li {
+  border-top: 1px solid var(--line);
+}
+.lista-lec a {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 13px 18px;
+  color: inherit;
+  text-decoration: none;
+}
+.lista-lec a:hover {
+  background: var(--panel2);
+}
+.lista-lec .n {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  font-size: 14px;
+}
+.lista-lec .hecha .n {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #1d2228;
+}
+.lista-lec strong {
+  display: block;
+}
+.lista-lec .dom {
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.leccion {
+  font-size: 17px;
+}
+.leccion > p,
+.leccion > ul {
+  max-width: 70ch;
+}
+.leccion li {
+  margin: 7px 0;
+}
+.leccion .tabla {
+  overflow-x: auto;
+  margin: 16px 0;
+}
+.leccion table {
+  border-collapse: collapse;
+  width: 100%;
+  background: var(--panel);
+  font-size: 16px;
+}
+.leccion th,
+.leccion td {
+  text-align: left;
+  padding: 9px 13px;
+  border: 1px solid var(--line);
+  vertical-align: top;
+}
+.leccion th {
+  background: var(--btn);
+  color: var(--btn-ink);
+}
+.ejemplo,
+.ojo,
+.criterio {
+  border-radius: 8px;
+  padding: 14px 20px;
+  margin: 18px 0;
+}
+.ejemplo {
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.ejemplo ol,
+.pasos {
+  margin: 8px 0;
+  padding-left: 24px;
+}
+.ojo {
+  background: var(--soft);
+}
+.criterio {
+  border: 1px dashed var(--muted);
+}
+.mapa {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: auto;
+}
+.mapa svg {
+  display: block;
+  width: 100%;
+  min-width: 820px;
+}
+.mapa line {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+.mapa .rel {
+  font-size: 12.5px;
+  fill: var(--muted);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--panel);
+  stroke-width: 5px;
+}
+.nodo {
+  cursor: pointer;
+}
+.nodo rect {
+  fill: var(--panel);
+  stroke-width: 2.5;
+}
+.nodo text {
+  text-anchor: middle;
+  dominant-baseline: central;
+  font-size: 14px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+.nodo:hover rect,
+.nodo.sel rect {
+  fill: var(--soft);
+}
+.nodo:focus-visible {
+  outline: none;
+}
+.nodo:focus-visible rect {
+  stroke-width: 5;
+}
+.nodo.hueco rect {
+  stroke-dasharray: 6 5;
+}
+.g-carga rect {
+  stroke: var(--g-carga);
+}
+.g-circuito rect {
+  stroke: var(--g-circuito);
+}
+.g-tramo rect {
+  stroke: var(--g-tramo);
+}
+.mapa .apagado {
+  opacity: 0.2;
+}
+.leyenda span::before {
+  content: "";
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  margin-right: 6px;
+  background: var(--c);
+}
+.detalle {
+  margin-top: 14px;
+  min-height: 130px;
+}
+.fichas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+.op {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 9px 0;
+  padding: 12px 16px;
+  background: var(--panel);
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+}
+.op:not(:disabled):hover {
+  border-color: var(--muted);
+}
+.sel,
+.op[aria-pressed="true"],
+.btn[aria-pressed="true"] {
+  border-color: var(--g-carga);
+  background: var(--soft);
+}
+.op:disabled {
+  cursor: default;
+}
+.op.bien {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+}
+.op.mal {
+  border-color: var(--mal);
+  background: var(--mal-bg);
+}
+.pregunta {
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: 600;
+  margin: 18px 0;
+  text-wrap: pretty;
+}
+.columnas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 18px;
+}
+.columnas .op small {
+  float: right;
+  font-weight: 700;
+}
+.numero {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 20px;
+}
+.numero input {
+  width: 190px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--muted);
+  border-radius: 8px;
+  background: var(--panel);
+}
+.resultado {
+  border-radius: 8px;
+  padding: 14px 20px;
+  margin: 18px 0;
+}
+.resultado.bien {
+  background: var(--ok-bg);
+}
+.resultado.mal {
+  background: var(--mal-bg);
+}
+.resultado h3 {
+  margin: 0;
+}
+.bien h3 {
+  color: var(--ok);
+}
+.mal h3 {
+  color: var(--mal);
+}
+.buscar {
+  width: 100%;
+  padding: 12px 16px;
+  margin: 16px 0;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+mark {
+  background: var(--gold);
+  color: #1d2228;
+}

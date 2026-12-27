@@ -1,0 +1,45 @@
+/* Colores: paleta grafito de JMG Electric */
+:root {
+  --bg: #f2f0eb;
+  --panel: #fff;
+  --panel2: #faf8f3;
+  --soft: #fbf2d6;
+  --ink: #1d2228;
+  --muted: #5f656c;
+  --line: #ddd8cc;
+  --accent: #8a5f00;
+  --gold: #ffd200;
+  --btn: #1f252c;
+  --btn-ink: #fff;
+  --ok: #1d6b38;
+  --ok-bg: #e3f4e6;
+  --mal: #a3271c;
+  --mal-bg: #fbe5e2;
+  --g-carga: #c48a0a;
+  --g-circuito: #2f6fb3;
+  --g-tramo: #2e8653;
+  --lat: #1f252c;
+  --lat-ink: #ece8de;
+  --lat-muted: #a9adb2;
+  color-scheme: light;
+}
+:root[data-tema="gris"] {
+  --bg: #0e1013;
+  --panel: #16191d;
+  --panel2: #1b1f24;
+  --soft: #2a2512;
+  --ink: #ece8de;
+  --muted: #a39d91;
+  --line: #343940;
+  --accent: #f2b705;
+  --btn: #f2b705;
+  --btn-ink: #16181b;
+  --ok: #7fd49a;
+  --ok-bg: #16291c;
+  --mal: #f39a90;
+  --mal-bg: #3a1b19;
+  --g-circuito: #6aa5e3;
+  --g-tramo: #5bb783;
+  --lat: #0b0c0f;
+  color-scheme: dark;
+}

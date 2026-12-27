@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>JMG - CNE</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231f252c'/%3E%3Cpath d='M36 8 16 36h13l-3 20 22-30H34z' fill='%23ffd200'/%3E%3C/svg%3E"
+    />
+    <script>
+      try {
+        document.documentElement.dataset.tema = localStorage.getItem("jmg-cne-tema") || "claro";
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="css/temas.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/aprender.css" />
+  </head>
+  <body>
+    <aside id="lateral"></aside>
+    <main id="vista" tabindex="-1"></main>
+    <aside id="regla" aria-label="Texto de la norma" hidden></aside>
+
+    <script src="js/base/util.js"></script>
+    <script src="js/base/almacen.js"></script>
+    <script src="js/calculo/demanda.js"></script>
+    <script src="js/contenido/s050/reglas.js"></script>
+    <script src="js/contenido/s050/lecciones.js"></script>
+    <script src="js/contenido/s050/mapa.js"></script>
+    <script src="js/contenido/s050/preguntas.js"></script>
+    <script src="js/contenido/s050/casos.js"></script>
+    <script src="js/base/indice.js"></script>
+    <script src="js/aprender/normas.js"></script>
+    <script src="js/aprender/lecciones.js"></script>
+    <script src="js/aprender/mapa.js"></script>
+    <script src="js/aprender/ejercicios.js"></script>
+    <script src="js/aprender/practica.js"></script>
+    <script src="js/interfaz/inicio.js"></script>
+    <script src="js/interfaz/app.js"></script>
+  </body>
+</html>

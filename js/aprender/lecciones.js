@@ -1,5 +1,6 @@
 /* Pantalla de una lección */
 const BLOQUES = {
+  figura: x => `<figure class="figura">${FIGURAS[x]}</figure>`,
   p: x => `<p>${fmt(x)}</p>`,
   lista: x => `<ul>${x.map(i => `<li>${fmt(i)}</li>`).join("")}</ul>`,
   tabla: x =>
@@ -8,14 +9,21 @@ const BLOQUES = {
       .join("")}</tbody></table></div>`,
   ejemplo: x =>
     `<div class="ejemplo"><strong>Ejemplo.</strong> ${fmt(x.t)}<ol>${x.pasos.map(p => `<li>${fmt(p)}</li>`).join("")}</ol></div>`,
-  ojo: x => `<div class="ojo"><strong>Ojo.</strong> ${fmt(x)}</div>`,
-  criterio: x => `<div class="criterio"><strong>Criterio, no es norma.</strong> ${fmt(x)}</div>`
+  ojo: x => `<div class="ojo">${ico("ojo")}<div><strong>Ojo.</strong> ${fmt(x)}</div></div>`,
+  criterio: x =>
+    `<div class="criterio">${ico("idea")}<div><strong>Criterio, no es norma.</strong> ${fmt(x)}</div></div>`
 };
 function verLeccion(v, s, id) {
   const i = s.lecciones.findIndex(l => l.id === id),
     l = s.lecciones[i];
   if (!l) return ir("s/" + s.id);
-  v.innerHTML = `<p><a href="#s/${s.id}">Sección ${s.id}</a></p><h1>${i + 1}. ${esc(l.t)}</h1><p class="suave">${esc(l.min)}</p>
+  const ant = s.lecciones[i - 1],
+    sig = s.lecciones[i + 1];
+  v.innerHTML = `<div class="hoja"><a class="volver" href="#s/${s.id}">${ico("atras")} Sección ${s.id}</a>
+    <div class="pasos-lec" aria-label="Lección ${i + 1} de ${s.lecciones.length}">${s.lecciones
+      .map(x => `<i class="${x.id === id ? "aqui" : Almacen.d.lecciones[s.id + "-" + x.id] ? "hecha" : ""}"></i>`)
+      .join("")}</div>
+    <h1>${esc(l.t)}</h1><p class="bajada">${esc(l.min)}</p>
     <article class="leccion">${l.b
       .map(b =>
         Object.entries(b)
@@ -23,9 +31,11 @@ function verLeccion(v, s, id) {
           .join("")
       )
       .join("")}</article>
-    <div class="fila"><button class="btn fuerte" id="listo">Entendido, practicar esto</button>${
-      s.lecciones[i + 1] ? `<a class="btn" href="#s/${s.id}/${s.lecciones[i + 1].id}">Siguiente lección</a>` : ""
-    }</div>`;
+    <div class="cierre"><div><h2>¿Quedó claro?</h2><p>Compruébalo ahora con ${itemsDe(s).filter(p => p.l === id).length} ejercicios de esta lección.</p></div>
+    <button class="btn fuerte" id="listo">Practicar esta lección ${ico("flecha")}</button></div>
+    <nav class="ant-sig" aria-label="Otras lecciones">${ant ? `<a href="#s/${s.id}/${ant.id}">${ico("atras")}<span>${esc(ant.t)}</span></a>` : "<span></span>"}${
+      sig ? `<a href="#s/${s.id}/${sig.id}"><span>${esc(sig.t)}</span>${ico("flecha")}</a>` : ""
+    }</nav></div>`;
   $("#listo").onclick = () => {
     Almacen.leccion(s.id + "-" + l.id);
     ir(`p/${s.id}/${l.id}`);

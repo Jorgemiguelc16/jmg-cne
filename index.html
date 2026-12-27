@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
     <title>JMG - CNE</title>
     <link
       rel="icon"
@@ -16,17 +17,23 @@
     <link rel="stylesheet" href="css/temas.css" />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/aprender.css" />
+    <link rel="stylesheet" href="css/portada.css" />
   </head>
   <body>
-    <aside id="lateral"></aside>
-    <main id="vista" tabindex="-1"></main>
+    <nav id="lateral" aria-label="Principal"></nav>
+    <div id="centro">
+      <header id="barra"></header>
+      <main id="vista" tabindex="-1"></main>
+    </div>
     <aside id="regla" aria-label="Texto de la norma" hidden></aside>
 
     <script src="js/base/util.js"></script>
+    <script src="js/base/iconos.js"></script>
     <script src="js/base/almacen.js"></script>
     <script src="js/calculo/demanda.js"></script>
     <script src="js/contenido/s050/reglas.js"></script>
     <script src="js/contenido/s050/lecciones.js"></script>
+    <script src="js/contenido/s050/figuras.js"></script>
     <script src="js/contenido/s050/mapa.js"></script>
     <script src="js/contenido/s050/preguntas.js"></script>
     <script src="js/contenido/s050/casos.js"></script>
@@ -37,6 +44,7 @@
     <script src="js/aprender/ejercicios.js"></script>
     <script src="js/aprender/practica.js"></script>
     <script src="js/interfaz/inicio.js"></script>
+    <script src="js/interfaz/progreso.js"></script>
     <script src="js/interfaz/app.js"></script>
   </body>
 </html>

@@ -32,86 +32,159 @@ button {
 main:focus {
   outline: none;
 }
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.25;
+}
 h1 {
-  font-size: 28px;
-  line-height: 1.2;
+  font-size: 32px;
   margin: 0 0 6px;
   text-wrap: balance;
 }
 h2 {
-  font-size: 19px;
-  margin: 30px 0 10px;
+  font-size: 23px;
+  margin: 36px 0 14px;
 }
 .suave {
   color: var(--muted);
 }
 #lateral {
-  width: 250px;
+  width: 88px;
   flex: none;
   background: var(--lat);
   color: var(--lat-ink);
-  padding: 20px 12px;
+  padding: 14px 8px;
   overflow: auto;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
 }
-#lateral .marca {
-  font-weight: 700;
-  font-size: 20px;
-  padding: 0 10px 16px;
-}
-#lateral .marca span {
-  color: var(--gold);
-}
-#lateral a,
-#lateral button,
-#lateral .pronto {
-  display: block;
-  width: 100%;
-  text-align: left;
-  padding: 8px 10px;
-  border: 0;
-  border-radius: 6px;
-  background: none;
-  color: var(--lat-ink);
+#lateral a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 9px 2px;
+  border-radius: 8px;
+  color: var(--lat-muted);
   text-decoration: none;
-  font-size: 15px;
-  line-height: 1.35;
-}
-#lateral a:hover,
-#lateral button:hover {
-  background: rgba(255, 255, 255, 0.08);
-}
-#lateral a[aria-current] {
-  background: var(--gold);
-  color: #1d2228;
+  font-size: 12px;
   font-weight: 600;
 }
-#lateral .grupo {
-  padding: 18px 10px 4px;
-  font-size: 13px;
-  color: var(--lat-muted);
+#lateral a:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.07);
 }
-#lateral .pronto {
-  color: var(--lat-muted);
+#lateral a[aria-current] {
+  color: var(--gold);
+  background: rgba(255, 210, 0, 0.12);
 }
-#lateral .pie {
-  margin-top: auto;
-  padding-top: 16px;
+#lateral .marca {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 12px;
+  padding: 0;
+  justify-content: center;
+  background: var(--gold);
+  color: #1d2228;
+}
+#lateral .marca .i {
+  fill: currentColor;
+}
+.cuenta {
+  position: absolute;
+  top: 3px;
+  right: 12px;
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--gold);
+  color: #1d2228;
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+}
+.i {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+#centro {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+#barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 40px;
+  border-bottom: 1px solid var(--line);
+}
+#barra .nombre {
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--ink);
+  text-decoration: none;
+}
+#barra .nombre span {
+  color: var(--accent);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--panel);
+  font-size: 14px;
+}
+.chip .i {
+  width: 16px;
+  color: var(--muted);
+}
+.chip.viva .i {
+  color: #c4561f;
+}
+.aro {
+  width: 20px;
+  transform: rotate(-90deg);
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 4;
+}
+.aro circle + circle {
+  stroke: var(--g-carga);
+}
+.btn-ico {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--ink);
+  flex: none;
 }
 #vista {
   flex: 1;
-  min-width: 0;
   overflow: auto;
-  padding: 32px 40px 60px;
+  padding: 26px 40px 70px;
 }
 #vista > * {
-  max-width: 900px;
+  max-width: 1120px;
   margin-inline: auto;
 }
-#vista > .ancho {
-  max-width: 1180px;
+#vista > .hoja {
+  max-width: 800px;
 }
 .btn {
   border: 1px solid var(--line);
@@ -120,7 +193,14 @@ h2 {
   padding: 9px 16px;
   text-decoration: none;
   color: var(--ink);
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btn .i {
+  width: 17px;
+  height: 17px;
 }
 .btn:hover {
   border-color: var(--muted);
@@ -226,13 +306,33 @@ h2 {
 }
 @media (max-width: 760px) {
   body {
-    display: block;
-    height: auto;
+    height: 100dvh;
+    flex-direction: column-reverse;
+  }
+  #centro {
+    min-height: 0;
   }
   #lateral {
     width: auto;
+    flex-direction: row;
+    padding: 5px 6px calc(5px + env(safe-area-inset-bottom));
+    gap: 0;
+  }
+  #lateral .marca {
+    display: none;
+  }
+  #lateral a {
+    flex: 1 0 62px;
+    padding: 6px 0;
+    font-size: 11px;
+  }
+  #barra {
+    padding: 8px 16px;
   }
   #vista {
-    padding: 24px 16px 60px;
+    padding: 16px 16px 40px;
+  }
+  #regla {
+    width: 100%;
   }
 }

@@ -21,6 +21,8 @@
   --lat: #1f252c;
   --lat-ink: #ece8de;
   --lat-muted: #a9adb2;
+  --serif: Charter, Cambria, Georgia, serif;
+  --sombra: 0 1px 3px rgba(29, 34, 40, 0.08);
   color-scheme: light;
 }
 :root[data-tema="gris"] {

@@ -18,7 +18,7 @@ Página estática (HTML/CSS/JS sin framework ni compilación), con el mismo orde
 | `js/calculo/`     | cálculos de la norma, sin pantalla                                                              |
 | `js/contenido/sNNN/` | una carpeta por sección: `reglas` (generado), `lecciones`, `mapa`, `preguntas`, `casos`      |
 | `js/aprender/`    | pantallas de estudio: lección, mapa, tipos de ejercicio, práctica, buscador                     |
-| `js/interfaz/`    | inicio, barra lateral y navegación                                                              |
+| `js/interfaz/`    | inicio, progreso, menú y navegación                                                              |
 | `herramientas/`   | servidor local (puerto 5190), extractor y pruebas                                               |
 
 ## Agregar una sección

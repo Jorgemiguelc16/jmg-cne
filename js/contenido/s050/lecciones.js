@@ -6,6 +6,7 @@ const LECCIONES_050 = [
     t: "El vocabulario: de la calle al tomacorriente",
     min: "Qué es cada tramo de la instalación y qué resuelve esta sección.",
     b: [
+      { figura: "tramos" },
       {
         p: "Imagina que sigues la electricidad desde el poste hasta tu tomacorriente. Pasa por tres tramos, y el Código le pone nombre a cada uno. Casi todas las reglas de la Sección 050 empiezan diciendo a cuál se aplican."
       },
@@ -34,6 +35,7 @@ const LECCIONES_050 = [
     t: "De watts a amperes, y la caída de tensión",
     min: "Con qué tensión se calcula y cuánta tensión puedes perder en el cable.",
     b: [
+      { figura: "caida" },
       {
         p: "Los equipos se conocen por su potencia (W), pero los cables se eligen por su corriente (A). Para convertir, el Código manda usar la **tensión nominal**: 220 V o 380 V, según corresponda, u otra nominal de baja tensión de 1 000 V o menos ([[050-100]])."
       },
@@ -72,6 +74,7 @@ const LECCIONES_050 = [
     t: "Corriente nominal y carga continua",
     min: "Por qué un circuito de 40 A no siempre admite 40 A.",
     b: [
+      { figura: "nominal" },
       {
         p: "Un circuito es tan fuerte como su parte más débil. Su corriente nominal es la **menor** entre la del dispositivo de protección y la capacidad de los conductores ([[050-104(1)]]). La carga calculada no debe pasarla ([[050-104(2)]])."
       },

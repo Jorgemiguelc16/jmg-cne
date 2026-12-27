@@ -33,8 +33,8 @@ function abrirRegla(ref) {
   $("[data-cerrar]", caja).focus({ preventScroll: true });
 }
 function verNormas(v) {
-  v.innerHTML = `<h1>Buscar en la norma</h1><p class="suave">Texto literal de la Sección 050. Prueba con «sótano», «cocina» o «050-104».</p>
-    <label for="q">Palabra o número de regla</label><input id="q" class="buscar" type="search" autocomplete="off"><div id="res" aria-live="polite"></div>`;
+  v.innerHTML = `<div class="hoja"><h1>Buscar en la norma</h1><p class="suave">Texto literal de la Sección 050. Prueba con «sótano», «cocina» o «050-104».</p>
+    <label for="q">Palabra o número de regla</label><input id="q" class="buscar" type="search" autocomplete="off"><div id="res" aria-live="polite"></div></div>`;
   const pinta = () => {
     const q = sinTildes($("#q").value.trim()),
       reglas = SECCIONES.flatMap(s => s.reglas || []);
@@ -57,7 +57,7 @@ function verNormas(v) {
         : `${esc(x.slice(0, i))}<mark>${esc(x.slice(i, i + q.length))}</mark>${esc(x.slice(i + q.length))}`;
     };
     $("#res").innerHTML = res.length
-      ? `<p class="suave">${res.length} resultado${res.length > 1 ? "s" : ""}</p>${res.map(([r, x]) => `<p>${cita(r)}<br>${marca(x)}</p>`).join("")}`
+      ? `<p class="suave">${res.length} resultado${res.length > 1 ? "s" : ""}</p>${res.map(([r, x]) => `<p class="hallazgo">${cita(r)}<br>${marca(x)}</p>`).join("")}`
       : "<p>No hay resultados en la Sección 050. Prueba con otra palabra.</p>";
   };
   $("#q").oninput = pinta;

@@ -35,7 +35,7 @@ function verMapa(v, s, modo) {
   let fichas = mezclar(m.nodos.filter(n => huecos.has(n.id))),
     ficha = null,
     errores = 0;
-  v.innerHTML = `<div class="ancho">${cabeceraSeccion(s, "mapa")}<p class="suave">${
+  v.innerHTML = `<div class="marco">${cabeceraSeccion(s, "mapa")}<p class="suave">${
     completar
       ? "Elige un concepto y tócalo en el hueco donde va. Guíate por las flechas."
       : "Toca un concepto para ver qué significa y con qué se relaciona."
@@ -43,8 +43,8 @@ function verMapa(v, s, modo) {
     <span class="fila leyenda suave">${Object.entries(m.grupos)
       .map(([k, t]) => `<span style="--c:var(--g-${k})">${esc(t)}</span>`)
       .join("")}</span></div>
-    <div id="fichas" class="fichas"></div><div class="mapa">${svgMapa(m, huecos)}</div><div class="panel detalle" id="detalle" aria-live="polite">${
-      completar ? "Quedan 7 conceptos." : "Empieza por «Carga conectada» y sigue las flechas."
+    <div id="fichas" class="fichas"></div><div class="mapa">${svgMapa(m, huecos)}</div><div class="detalle" id="detalle" aria-live="polite">${
+      completar ? "Quedan 7 conceptos." : `Empieza por «${esc(m.nodos[0].t)}» y sigue las flechas.`
     }</div></div>`;
   $("#completar").onclick = () => (completar ? verMapa(v, s, modo) : ir(`m/${s.id}/completar`));
   const pintaFichas = () => {
@@ -62,7 +62,7 @@ function verMapa(v, s, modo) {
   const detalle = n => {
     const t = id => esc(m.nodos.find(x => x.id === id).t),
       l = m.lazos.filter(([a, b]) => a === n.id || b === n.id);
-    $("#detalle").innerHTML = `<h2 style="margin-top:0">${esc(n.t)}</h2><p>${esc(n.d)} ${n.r.map(cita).join(", ")}</p>${
+    $("#detalle").innerHTML = `<h2>${esc(n.t)}</h2><p>${esc(n.d)} ${n.r.map(cita).join(", ")}</p>${
       completar ? "" : `<ul>${l.map(([a, b, x]) => `<li>${t(a)} <em>${esc(x)}</em> ${t(b)}</li>`).join("")}</ul>`
     }`;
   };

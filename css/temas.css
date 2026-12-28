@@ -1,47 +1,58 @@
-/* Colores: paleta grafito de JMG Electric */
+/* Tipografía y colores. Amarillo y grafito de JMG sobre blanco */
+@font-face {
+  font-family: Archivo;
+  src: url(../fuentes/archivo.woff2) format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
 :root {
-  --bg: #f2f0eb;
+  --bg: #fff;
   --panel: #fff;
-  --panel2: #faf8f3;
-  --soft: #fbf2d6;
-  --ink: #1d2228;
-  --muted: #5f656c;
-  --line: #ddd8cc;
-  --accent: #8a5f00;
+  --panel2: #f4f5f6;
+  --soft: #fff5c4;
+  --ink: #15181c;
+  --muted: #59616a;
+  --line: #dfe2e5;
+  --raya: #15181c;
   --gold: #ffd200;
-  --btn: #1f252c;
+  --sub: #e0b400;
+  --btn: #15181c;
   --btn-ink: #fff;
-  --ok: #1d6b38;
-  --ok-bg: #e3f4e6;
-  --mal: #a3271c;
-  --mal-bg: #fbe5e2;
-  --g-carga: #c48a0a;
-  --g-circuito: #2f6fb3;
-  --g-tramo: #2e8653;
-  --lat: #1f252c;
-  --lat-ink: #ece8de;
-  --lat-muted: #a9adb2;
-  --serif: Charter, Cambria, Georgia, serif;
-  --sombra: 0 1px 3px rgba(29, 34, 40, 0.08);
+  --ok: #17693a;
+  --ok-bg: #e4f4e9;
+  --mal: #b3261e;
+  --mal-bg: #fdeceb;
+  --g-carga: #b87a00;
+  --g-circuito: #1d64c0;
+  --g-tramo: #1c7f4c;
+  --lat: #15181c;
+  --lat-ink: #f3f4f5;
+  --lat-muted: #a7aeb6;
+  --lat-line: #2c3138;
+  --letra: Archivo, "Segoe UI", system-ui, sans-serif;
   color-scheme: light;
 }
 :root[data-tema="gris"] {
-  --bg: #0e1013;
-  --panel: #16191d;
-  --panel2: #1b1f24;
-  --soft: #2a2512;
-  --ink: #ece8de;
-  --muted: #a39d91;
-  --line: #343940;
-  --accent: #f2b705;
-  --btn: #f2b705;
-  --btn-ink: #16181b;
-  --ok: #7fd49a;
-  --ok-bg: #16291c;
-  --mal: #f39a90;
-  --mal-bg: #3a1b19;
-  --g-circuito: #6aa5e3;
-  --g-tramo: #5bb783;
-  --lat: #0b0c0f;
+  --bg: #15181c;
+  --panel: #1b1f24;
+  --panel2: #21262c;
+  --soft: #37310f;
+  --ink: #eef0f2;
+  --muted: #a5adb6;
+  --line: #333a42;
+  --raya: #6b747e;
+  --sub: #ffd200;
+  --btn: #ffd200;
+  --btn-ink: #15181c;
+  --ok: #7fd7a0;
+  --ok-bg: #173123;
+  --mal: #ff9f97;
+  --mal-bg: #3d1e1c;
+  --g-carga: #eab52f;
+  --g-circuito: #73aef5;
+  --g-tramo: #5fc78f;
+  --lat: #0e1013;
+  --lat-line: #262b31;
   color-scheme: dark;
 }

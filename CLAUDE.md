@@ -12,14 +12,15 @@ Página estática (HTML/CSS/JS sin framework ni compilación), con el mismo orde
 
 ## Dónde está cada cosa
 
-| Carpeta           | Contenido                                                                                       |
-| ----------------- | ----------------------------------------------------------------------------------------------- |
-| `js/base/`        | ayudas, progreso y repaso espaciado (`almacen.js`), lista de secciones (`indice.js`)              |
-| `js/calculo/`     | cálculos de la norma, sin pantalla                                                              |
-| `js/contenido/sNNN/` | una carpeta por sección: `reglas` (generado), `lecciones`, `mapa`, `preguntas`, `casos`      |
-| `js/aprender/`    | pantallas de estudio: lección, mapa, tipos de ejercicio, práctica, buscador                     |
-| `js/interfaz/`    | inicio, progreso, menú y navegación                                                              |
-| `herramientas/`   | servidor local (puerto 5190), extractor y pruebas                                               |
+| Carpeta              | Contenido                                                                               |
+| -------------------- | --------------------------------------------------------------------------------------- |
+| `js/base/`           | ayudas, progreso y repaso espaciado (`almacen.js`), lista de secciones (`indice.js`)    |
+| `js/calculo/`        | cálculos de la norma, sin pantalla                                                      |
+| `js/contenido/sNNN/` | una carpeta por sección: `reglas` (generado), `lecciones`, `mapa`, `preguntas`, `casos` |
+| `js/aprender/`       | pantallas de estudio: lección, mapa, tipos de ejercicio, práctica, buscador             |
+| `fuentes/`           | tipografía Archivo (licencia OFL), guardada aquí para que funcione sin internet         |
+| `js/interfaz/`       | inicio, dibujos (unifilar y edificios), biblioteca, progreso, menú y navegación         |
+| `herramientas/`      | servidor local (puerto 5190), extractor y pruebas                                       |
 
 ## Orden del contenido
 

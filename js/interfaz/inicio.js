@@ -32,22 +32,26 @@ function verInicio(v) {
     sig = s.lecciones.find(l => !leida(s, l)),
     n = s.lecciones.filter(l => leida(s, l)).length,
     rep = pendientes(s).length,
-    foto = (l, f, t, x) =>
-      `<a class="foto" href="#s/050/${l}"><img src="img/${f}.jpg" alt="" loading="lazy"><div><strong>${t}</strong><span>${x}</span></div></a>`;
+    proy = (l, dib, t, x) =>
+      `<a href="#s/050/${l}">${EDIFICIOS[dib]}<strong>${t}</strong><span class="suave">${x}</span></a>`;
   v.innerHTML = `<section class="hero"><div><span class="hero-norma">${esc(s.rotulo)}</span><h1>${sig ? esc(sig.t) : "Terminaste estas lecciones"}</h1>
       <p>${sig ? esc(sig.min) : "Ahora toca practicar hasta dominarlas."}</p>
-      <div class="fila"><a class="btn oro" href="#${sig ? `s/${s.id}/${sig.id}` : `p/${s.id}/mixta`}">${sig ? (n ? "Continuar con la lección " + (s.lecciones.indexOf(sig) + 1) : "Empezar desde cero") : "Práctica mixta"} ${ico("flecha")}</a><a class="btn claro" href="#normas">Elegir otra norma</a></div>
-      <div class="hero-av">${barra(n, s.lecciones.length)}<span>${n} de ${s.lecciones.length} lecciones leídas</span></div></div></section>
-    <h2>Qué repasar, por norma</h2>${tablaRepaso()}
-    <section class="sesion-hoy"><div><h2>¿Cuánto tiempo tienes hoy?</h2><p class="suave">Práctica de ${esc(s.rotulo)}. ${rep ? "Empieza por lo que te toca repasar y sigue con ejercicios nuevos." : "Sigue el orden de las lecciones."}</p></div>
-      <div class="fila">${[10, 20, 30].map(m => `<a class="btn tiempo" href="#p/${s.id}/min${m}"><b>${m}</b> min</a>`).join("")}</div></section>
-    <h2>Tus normas, por tema</h2><div class="modos">${GRUPOS_NORMAS.map(
+      <div class="fila"><a class="btn" href="#${sig ? `s/${s.id}/${sig.id}` : `p/${s.id}/mixta`}">${sig ? (n ? "Continuar con la lección " + (s.lecciones.indexOf(sig) + 1) : "Empezar desde cero") : "Práctica mixta"} ${ico("flecha")}</a><a class="btn" href="#normas">Elegir otra norma</a></div>
+      <div class="hero-av">${barra(n, s.lecciones.length)}<span>${n} de ${s.lecciones.length} lecciones leídas</span></div></div>
+      <figure class="unifilar">${UNIFILAR}<figcaption>Toca una parte de la instalación para ver su sección del CNE.</figcaption></figure></section>
+    <div class="marco"><div class="dos"><section><h2>Qué repasar, por norma</h2>${tablaRepaso()}</section>
+    <section class="hoy"><h2>¿Cuánto tiempo tienes?</h2><p class="suave">${esc(s.rotulo)}. ${rep ? "Primero lo que te toca repasar, luego ejercicios nuevos." : "Sigue el orden de las lecciones."}</p>
+      <div class="fila">${[10, 20, 30].map(m => `<a class="btn tiempo" href="#p/${s.id}/min${m}"><b>${m}</b>min</a>`).join("")}</div><strong>Respuestas de esta semana</strong>${graficoSemana()}</section></div>
+    <h2>Tus normas, por tema</h2><div class="directorio">${GRUPOS_NORMAS.map(
       g =>
-        `<a class="modo" href="#normas/${g.id}"><strong>${esc(g.t)}</strong><span>${NORMAS.filter(x => x.g === g.id)
-          .map(x => esc(x.corto))
-          .join(", ")}</span></a>`
+        `<section><h3><a href="#normas/${g.id}">${esc(g.t)}</a></h3><ul>${NORMAS.filter(x => x.g === g.id)
+          .map(
+            x =>
+              `<li><a href="#n/${x.id}">${esc(x.corto)}${seccionesDe(x).length ? '<span class="etq">Con lecciones</span>' : ""}</a></li>`
+          )
+          .join("")}</ul></section>`
     ).join("")}</div>
-    <h2>Demanda según tu proyecto</h2><div class="fotos">${foto("l6", "proy-vivienda", "Vivienda unifamiliar", "CNE 050-200")}${foto("l7", "proy-edificio", "Edificio de departamentos", "CNE 050-202")}${foto("l8", "proy-oficinas", "Oficinas, escuelas y hoteles", "CNE 050-204 a 050-210")}</div>`;
+    <h2>Demanda según tu proyecto</h2><div class="proyectos">${proy("l6", "vivienda", "Vivienda unifamiliar", "CNE 050-200")}${proy("l7", "departamentos", "Edificio de departamentos", "CNE 050-202")}${proy("l8", "oficinas", "Oficinas, escuelas y hoteles", "CNE 050-204 a 050-210")}</div></div>`;
 }
 const listaLecciones = s =>
   `<ol class="lista-lec">${s.lecciones
@@ -59,14 +63,13 @@ const listaLecciones = s =>
     .join("")}</ol>`;
 // Cabecera común de una sección: de qué norma es y sus formas de estudio
 function cabeceraSeccion(s, activa) {
-  const n = norma(s.norma),
-    r = pendientes(s).length,
+  const r = pendientes(s).length,
     p = (id, h, i, t) => `<a href="#${h}"${id === activa ? ' aria-current="page"' : ""}>${ico(i)}${t}</a>`;
-  return `<a class="volver" href="#n/${n.id}">${ico("atras")} ${esc(n.corto)}</a><h1>${s.id === n.id ? "" : s.id + ". "}${esc(s.t)}</h1>
+  return `<span class="rotulo">${esc(s.rotulo)}</span><h1 style="margin-top:12px">${esc(s.t)}</h1>
     <nav class="pestanas" aria-label="Formas de estudiar esta sección">${p("lec", "s/" + s.id, "libro", "Lecciones")}${p("mapa", "m/" + s.id, "mapa", "Mapa")}${p("mixta", `p/${s.id}/mixta`, "practica", "Práctica")}${p("casos", `p/${s.id}/casos`, "calculo", "Casos con cálculo")}${p("rep", `p/${s.id}/repaso`, "repaso", `Repaso${r ? ` (${r})` : ""}`)}${p("texto", "t/" + s.id, "buscar", "Texto de la norma")}</nav>`;
 }
 function verSeccion(v, s) {
-  v.innerHTML = `${cabeceraSeccion(s, "lec")}<p class="suave">${s.lecciones.length} lecciones, ${s.preguntas.length} preguntas y ${s.casos.length} tipos de casos con cálculo.</p>${listaLecciones(s)}`;
+  v.innerHTML = `<div class="marco">${cabeceraSeccion(s, "lec")}<p class="suave">${s.lecciones.length} lecciones, ${s.preguntas.length} preguntas y ${s.casos.length} tipos de casos con cálculo.</p>${listaLecciones(s)}</div>`;
 }
 // Repaso general: por norma, y las reglas que más se fallan
 function verRepaso(v) {
@@ -83,11 +86,11 @@ function verRepaso(v) {
   const peor = Object.entries(fallas)
     .sort((a, b) => b[1].n - a[1].n)
     .slice(0, 8);
-  v.innerHTML = `<h1>Qué repasar</h1><p class="bajada">${tot ? `Hoy te ${tot === 1 ? "toca 1 pregunta" : `tocan ${tot} preguntas`}, separadas por norma.` : "Hoy no tienes repasos pendientes."}</p>${tablaRepaso()}
-    ${tot ? `<p><a class="btn" href="#p/todo/repaso">Repasar todas las normas juntas</a></p>` : ""}
+  v.innerHTML = `<div class="marco"><h1>Qué repasar</h1><p class="bajada">${tot ? `Hoy te ${tot === 1 ? "toca 1 pregunta" : `tocan ${tot} preguntas`}, separadas por norma.` : "Hoy no tienes repasos pendientes."}</p><h2>Por norma</h2>${tablaRepaso()}
+    ${tot ? `<p style="margin-top:20px"><a class="btn" href="#p/todo/repaso">Repasar todas las normas juntas</a></p>` : ""}
     <h2>Reglas que más fallas</h2>${
       peor.length
         ? `<ul class="partes">${peor.map(([r, x]) => `<li><span class="medio"><span>${cita(r)}</span><small>${esc(x.t)}</small></span><span class="pag">${x.n} error${x.n === 1 ? "" : "es"}</span><a class="btn" href="#${x.l}">Ver lección</a></li>`).join("")}</ul>`
         : "<p>Aquí aparecerán las reglas exactas, con su norma, cuando falles alguna pregunta.</p>"
-    }`;
+    }</div>`;
 }

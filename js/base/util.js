@@ -31,7 +31,8 @@ const cita = r => `<button type="button" class="cita" data-regla="${esc(r)}">${e
 const fmt = s =>
   esc(s)
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-    .replace(/\[\[(.+?)\]\]/g, (_, r) => cita(r));
+    // el paréntesis y la puntuación van pegados a la cita, para que no queden solos al final de la línea
+    .replace(/(\(?)\[\[(.+?)\]\]([).,:;]*)/g, (_, a, r, z) => `<span class="junto">${a}${cita(r)}${z}</span>`);
 const sinTildes = s =>
   s
     .normalize("NFD")

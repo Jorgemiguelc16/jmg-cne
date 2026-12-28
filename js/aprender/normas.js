@@ -39,8 +39,8 @@ function abrirRegla(ref) {
 }
 // Buscador en el texto de todas las normas que se pueden estudiar, o el índice de una sección (soloEsta)
 function verBuscar(v, soloEsta) {
-  v.innerHTML = `${soloEsta ? cabeceraSeccion(soloEsta, "texto") : `<h1>Buscar en las normas</h1><p class="bajada">Busca en el texto literal de ${SECCIONES.map(s => esc(s.rotulo)).join(" y ")}.</p>`}
-    <label for="q">Palabra o número de regla</label><input id="q" class="buscar" type="search" autocomplete="off"><div id="res" aria-live="polite"></div>`;
+  v.innerHTML = `<div class="marco busca">${soloEsta ? cabeceraSeccion(soloEsta, "texto") : `<h1>Buscar en las normas</h1><p class="bajada">Busca en el texto literal de ${SECCIONES.map(s => esc(s.rotulo)).join(" y ")}.</p>`}
+    <label for="q">Palabra o número de regla</label><input id="q" class="buscar" type="search" autocomplete="off"><div id="res" aria-live="polite"></div></div>`;
   const marca = (x, q) => {
     const i = sinTildes(x).indexOf(q);
     return i < 0
@@ -59,7 +59,7 @@ function verBuscar(v, soloEsta) {
         }
         total += res.length;
         return res.length
-          ? `<h2>${esc(s.rotulo)} <small class="suave">${res.length}</small></h2>${res.map(([r, x]) => `<p class="hallazgo">${cita(r)}<br>${marca(x, q)}</p>`).join("")}`
+          ? `<h2>${esc(s.rotulo)} <small class="suave">${res.length} resultado${res.length === 1 ? "" : "s"}</small></h2>${res.map(([r, x]) => `<p class="hallazgo">${cita(r)}<span>${marca(x, q)}</span></p>`).join("")}`
           : "";
       })
       .join("");

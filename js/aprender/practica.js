@@ -33,14 +33,14 @@ function verPractica(v, s, tipo) {
     fallas = [];
   let i = 0;
   if (!lista.length) {
-    v.innerHTML = `<div class="hoja centrada"><span class="sello">${ico("listo")}</span><h1>${s ? esc(s.rotulo) + ": sin repasos hoy" : "No hay repasos para hoy"}</h1><p>Las preguntas que respondas volverán aquí cuando toque: al día siguiente, a los 3 días, a los 7 y así. Las que falles vuelven el mismo día.</p><a class="btn fuerte" href="#p/${(s || actual()).id}/mixta">Hacer una práctica mixta</a></div>`;
+    v.innerHTML = `<div class="marco angosto centrada"><span class="sello">${ico("listo")}</span><h1>${s ? esc(s.rotulo) + ": sin repasos hoy" : "No hay repasos para hoy"}</h1><p>Las preguntas que respondas volverán aquí cuando toque: al día siguiente, a los 3 días, a los 7 y así. Las que falles vuelven el mismo día.</p><a class="btn fuerte" href="#p/${(s || actual()).id}/mixta">Hacer una práctica mixta</a></div>`;
     return;
   }
   const fin = () => {
     const bien = lista.length - fallas.length;
-    v.innerHTML = `<div class="hoja"><div class="nota"><b>${Math.round((100 * bien) / lista.length)} %</b><h1>${bien} de ${lista.length} correctas</h1></div>${
+    v.innerHTML = `<div class="marco angosto"><div class="nota"><b>${Math.round((100 * bien) / lista.length)} %</b>${barra(bien, lista.length)}<h1>${bien} de ${lista.length} correctas</h1></div>${
       fallas.length
-        ? `<p>Repasa estas reglas. Las preguntas falladas ya están en tu repaso de hoy.</p><ul>${fallas.map(f => `<li>${esc(f.q)} ${cita(f.r)}</li>`).join("")}</ul>`
+        ? `<p>Repasa estas reglas. Las preguntas falladas ya están en tu repaso de hoy.</p><ul class="partes falladas">${fallas.map(f => `<li><span class="medio">${esc(f.q)}</span>${cita(f.r)}</li>`).join("")}</ul>`
         : "<p>Sin errores. Estas preguntas volverán en unos días para fijarlas.</p>"
     }<div class="fila"><button class="btn fuerte" id="otra">Practicar de nuevo</button><a class="btn" href="#${s ? "s/" + s.id : "repaso"}">${s ? "Volver a " + esc(s.rotulo) : "Volver a repaso"}</a></div></div>`;
     $("#otra").onclick = () => verPractica(v, s, tipo);
@@ -49,8 +49,8 @@ function verPractica(v, s, tipo) {
   const paso = () => {
     const it = lista[i],
       p = it.gen ? { ...it, ...it.gen(), k: "num" } : it;
-    v.innerHTML = `<div class="hoja sesion"><div class="ses-cab"><a class="btn-ico" href="#${s ? "s/" + s.id : "repaso"}" aria-label="Salir de la práctica">${ico("cerrar")}</a><div class="barra"><i style="width:${(i / lista.length) * 100}%"></i></div><span class="suave">${i + 1} de ${lista.length}</span></div>
-      <form id="f" class="tarjeta-preg"><span class="etiqueta">${esc((s || seccionDe(it)).rotulo)}<span>${TIPOS_EJ[p.k]}</span></span><p class="pregunta">${esc(p.q)}</p><div id="caja"></div><div id="res" aria-live="polite"></div><button class="btn fuerte" id="seguir" disabled>Comprobar</button></form></div>`;
+    v.innerHTML = `<div class="marco angosto"><div class="ses-cab"><a class="btn-ico" href="#${s ? "s/" + s.id : "repaso"}" aria-label="Salir de la práctica">${ico("cerrar")}</a><div class="barra"><i style="width:${(i / lista.length) * 100}%"></i></div><span class="suave">${i + 1} de ${lista.length}</span></div>
+      <form id="f" class="t-${p.k}"><span class="etiqueta">${esc((s || seccionDe(it)).rotulo)}<span>${TIPOS_EJ[p.k]}</span></span><p class="pregunta">${esc(p.q)}</p><div id="caja"></div><div id="res" aria-live="polite"></div><button class="btn fuerte" id="seguir" disabled>Comprobar</button></form></div>`;
     let hecho = false;
     const b = $("#seguir"),
       // op, vf y rel marcan colores al revisar: el botón se habilita por el estado, sin revisar

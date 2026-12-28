@@ -1,7 +1,11 @@
 /* Ayudas comunes */
 const $ = (s, d = document) => d.querySelector(s),
   $$ = (s, d = document) => [...d.querySelectorAll(s)];
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+// Texto seguro para HTML; el número y su unidad («40 A», «80 %») no se separan al final de la línea
+const esc = s =>
+  String(s)
+    .replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c])
+    .replace(/(\d) (?=%|(?:A|V|W|kW|kVA|m²|mm²|lux)(?![\wáéíóúñ]))/g, "$1\u00a0");
 // Número al estilo del Código: espacio en los miles y coma decimal
 function num(x, dec = 0) {
   const [e, d] = Math.abs(x).toFixed(dec).split(".");

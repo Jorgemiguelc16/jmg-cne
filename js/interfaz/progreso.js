@@ -10,14 +10,14 @@ function racha() {
   return n;
 }
 // Barras de los últimos siete días
-function graficoSemana() {
+function graficoSemana(cl = "") {
   const sem = [-6, -5, -4, -3, -2, -1, 0].map(k => {
       const f = new Date();
       f.setDate(f.getDate() + k);
       return [f.toLocaleDateString("es-PE", { weekday: "short" }), Almacen.d.dias[hoy(k)] || 0];
     }),
     max = Math.max(META, ...sem.map(x => x[1]));
-  return `<div class="semana">${sem.map(([n, x]) => `<div>${x || ""}<i class="${x ? "con" : ""}" style="height:${(x / max) * 58}%"></i><small>${n}</small></div>`).join("")}</div>`;
+  return `<div class="semana ${cl}">${sem.map(([n, x]) => `<div>${x || ""}<i class="${x ? "con" : ""}" style="height:${(x / max) * 58}%"></i><small>${n}</small></div>`).join("")}</div>`;
 }
 function verProgreso(v) {
   const [d, t] = SECCIONES.map(s => dominio(s)).reduce(([a, b], [x, y]) => [a + x, b + y], [0, 0]),
@@ -26,7 +26,7 @@ function verProgreso(v) {
     tot = ok + it.reduce((a, x) => a + x.mal, 0);
   v.innerHTML = `<div class="marco"><h1>Tu progreso</h1><ul class="cifras"><li><b>${racha()}</b> días seguidos</li><li><b>${tot}</b> respuestas</li><li><b>${tot ? Math.round((100 * ok) / tot) + " %" : "–"}</b> correctas</li><li><b>${d} de ${t}</b> ejercicios dominados</li></ul>
     <p class="suave">Un ejercicio queda dominado cuando lo aciertas en tres repasos espaciados.</p>
-    <h2>Respuestas de los últimos 7 días</h2><div style="--alto:210px">${graficoSemana()}</div>
+    <h2>Respuestas de los últimos 7 días</h2>${graficoSemana("grande")}
     <h2>Avance por norma</h2>${tablaRepaso()}
     <h2>Copia de seguridad</h2><p>Tu progreso se guarda solo en este navegador. Descarga una copia para no perderlo o para llevarlo a otro equipo.</p>
     <div class="fila"><button class="btn" id="bajar">${ico("bajar")} Descargar copia</button><button class="btn" id="subir">${ico("subir")} Recuperar copia</button><input type="file" id="archivo" accept=".json" hidden></div><p id="msj" role="status"></p></div>`;

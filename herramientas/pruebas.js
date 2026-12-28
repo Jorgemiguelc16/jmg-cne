@@ -25,6 +25,11 @@ const prueba = (t, f) => {
 const D = X.Demanda,
   igual = (a, b) => assert.ok(Math.abs(a - b) < 0.01, `${a} en vez de ${b}`);
 
+prueba("sw.js al día (si falla: npm run version)", () => {
+  const v = require("./version.js");
+  assert.deepStrictEqual(v.escrito(), v.calcular());
+  v.calcular().archivos.forEach(f => assert.ok(fs.existsSync(path.join(RAIZ, f)), f));
+});
 prueba("ejemplos de las lecciones", () => {
   igual(D.corriente(6600, 220), 30);
   igual(D.basicaVivienda(150) + D.cocina(14000) + D.adicionalesVivienda([5000], true), 11550);

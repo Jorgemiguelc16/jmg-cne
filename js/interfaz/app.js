@@ -25,7 +25,7 @@ function dibujarLateral() {
       .join("")}</div></details>`;
   };
   $("#lateral").innerHTML =
-    `<a class="marca" href="#inicio"><span class="cuadro">${ico("rayo")}</span><span><b>JMG CNE</b><small>Código y normas eléctricas</small></span></a>${a("inicio", "inicio", "Inicio")}${a("normas", "libro", "Normas", /^normas/.test(h))}${a("repaso", "repaso", "Repaso", h === "repaso" || h === "p/todo/repaso", rep)}${a("buscar", "buscar", "Buscar")}${a("progreso", "progreso", "Progreso")}<div class="arbol">${GRUPOS_NORMAS.map(grupo).join("")}</div>`;
+    `<a class="marca" href="#inicio">${LOGO}<small>CNE y normas eléctricas</small></a>${a("inicio", "inicio", "Inicio")}${a("normas", "libro", "Normas", /^normas/.test(h))}${a("repaso", "repaso", "Repaso", h === "repaso" || h === "p/todo/repaso", rep)}${a("buscar", "buscar", "Buscar")}${a("progreso", "progreso", "Progreso")}<div class="arbol">${GRUPOS_NORMAS.map(grupo).join("")}</div>`;
   dibujarBarra();
 }
 // Dónde estás: Normas > CNE Utilización > Sección 050 > lección
@@ -59,7 +59,7 @@ function dibujarBarra() {
     gris = document.documentElement.dataset.tema === "gris",
     c = 2 * Math.PI * 9;
   $("#barra").innerHTML =
-    `<nav class="migas" aria-label="Ubicación">${migas()}</nav><div class="estado-dia"><span class="dato${r ? " viva" : ""}" title="Días seguidos">${ico("racha")}<b>${r}</b><span class="larga">día${r === 1 ? "" : "s"}</span></span>
+    `${LOGO}<nav class="migas" aria-label="Ubicación">${migas()}</nav><div class="estado-dia"><span class="dato${r ? " viva" : ""}" title="Días seguidos">${ico("racha")}<b>${r}</b><span class="larga">día${r === 1 ? "" : "s"}</span></span>
     <span class="dato" title="Respuestas de hoy"><svg class="aro" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9" stroke-dasharray="${Math.min(1, n / META) * c} ${c}"/></svg><b>${n}/${META}</b><span class="larga">hoy</span></span>
     <button type="button" class="btn-ico" id="tema" aria-label="${gris ? "Usar tema claro" : "Usar tema gris"}" title="${gris ? "Tema claro" : "Tema gris"}">${ico("tema")}</button></div>`;
   $("#tema").onclick = () => {

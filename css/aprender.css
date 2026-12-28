@@ -23,7 +23,7 @@
 }
 .pestanas a[aria-current] {
   color: var(--ink);
-  border-color: var(--gold);
+  border-color: var(--sub);
 }
 .pestanas .i {
   width: 18px;
@@ -32,36 +32,38 @@
   list-style: none;
   margin: 18px 0 0;
   padding: 0;
-  border-top: 2px solid var(--raya);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  box-shadow: var(--sombra);
 }
 .lista-lec a {
   display: flex;
   align-items: center;
-  gap: 22px;
-  padding: 17px 0;
+  gap: 20px;
+  padding: 15px 20px;
   border-bottom: 1px solid var(--line);
   text-decoration: none;
 }
 .lista-lec a:hover {
   background: var(--panel2);
-  box-shadow:
-    -12px 0 var(--panel2),
-    12px 0 var(--panel2);
 }
 .lista-lec .n {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   flex: none;
-  border-radius: 6px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
   background: var(--panel2);
-  font-size: 18px;
-  font-weight: 700;
+  font: 500 17px var(--mono);
 }
 .lista-lec .hecha .n {
   background: var(--gold);
-  color: #15181c;
+  border-color: var(--gold);
+  color: #111;
 }
 .lista-lec .cuerpo {
   flex: 1;
@@ -69,8 +71,7 @@
 }
 .lista-lec strong {
   display: block;
-  font-size: 18px;
-  line-height: 1.35;
+  font: 600 17.5px/1.35 var(--serif);
 }
 .lista-lec .dom {
   flex: 0 0 170px;
@@ -121,20 +122,23 @@
 .leccion table {
   width: 100%;
   border-collapse: collapse;
+  background: var(--panel);
   font-size: 16px;
   line-height: 1.45;
 }
 .leccion th,
 .leccion td {
-  padding: 11px 16px 11px 0;
-  border-bottom: 1px solid var(--line);
+  padding: 10px 16px;
+  border: 1px solid var(--line);
   text-align: left;
   vertical-align: top;
   font-variant-numeric: tabular-nums;
 }
 .leccion th {
-  border-top: 2px solid var(--raya);
-  border-bottom-color: var(--raya);
+  background: #23292f;
+  color: #fff;
+  border-color: #23292f;
+  font-weight: 600;
 }
 .ejemplo,
 .ojo,
@@ -144,7 +148,9 @@
   border-radius: 8px;
 }
 .ejemplo {
-  background: var(--panel2);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: var(--sombra);
 }
 .ojo {
   background: var(--soft);
@@ -168,10 +174,12 @@
 }
 .figura {
   margin: 0 0 28px;
-  padding: 22px;
-  border-radius: 8px;
-  background: var(--panel2);
+  padding: 20px;
   overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  box-shadow: var(--sombra);
 }
 .figura svg {
   display: block;
@@ -210,7 +218,7 @@
 }
 .figura .fg-n text {
   font-size: 19px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .figura .t1 {
   fill: var(--g-carga);
@@ -224,13 +232,13 @@
 .figura .fg-g {
   fill: var(--ink);
   font-size: 21px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .figura .fg-g2 text {
   dominant-baseline: central;
   fill: var(--ink);
   font-size: 30px;
-  font-weight: 750;
+  font-weight: 600;
 }
 .figura .fg-g2 .osc {
   fill: #15181c;
@@ -245,15 +253,25 @@
 }
 .apoyo h2 {
   margin: 0;
-  padding-bottom: 9px;
-  border-bottom: 2px solid var(--raya);
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  background: var(--panel);
   font-size: 16px;
 }
 .apoyo ol,
 .apoyo ul {
   list-style: none;
-  margin: 0 0 30px;
-  padding: 0;
+  margin: 0 0 20px;
+  padding: 0 16px 4px;
+  border: 1px solid var(--line);
+  border-radius: 0 0 10px 10px;
+  background: var(--panel);
+  box-shadow: var(--sombra);
+}
+.apoyo li:last-child {
+  border: 0 !important;
 }
 .apoyo li {
   border-bottom: 1px solid var(--line);
@@ -274,7 +292,7 @@
 }
 .apoyo [aria-current] {
   color: var(--ink) !important;
-  font-weight: 650;
+  font-weight: 600;
 }
 .apoyo ol b {
   min-width: 14px;
@@ -286,10 +304,11 @@
   align-items: center;
   gap: 18px;
   margin-top: 44px;
-  padding: 26px 28px;
-  border-radius: 8px;
-  background: var(--gold);
-  color: #15181c;
+  padding: 24px 28px;
+  border-radius: 10px;
+  background: var(--oscuro);
+  color: #fff;
+  box-shadow: inset 4px 0 0 var(--gold);
 }
 .cierre h2 {
   margin: 0 0 4px !important;
@@ -298,13 +317,12 @@
   margin: 0;
 }
 .cierre .btn {
-  background: #15181c;
-  border-color: #15181c;
-  color: #fff;
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #111;
 }
 .cierre .btn.fuerte:hover {
-  background: #333a42;
-  color: #fff;
+  background: #ffd84a;
 }
 .ant-sig {
   display: flex;
@@ -340,9 +358,11 @@
 }
 .mapa {
   margin-top: 16px;
-  border-radius: 8px;
-  background: var(--panel2);
   overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  box-shadow: var(--sombra);
 }
 .mapa svg {
   display: block;
@@ -358,7 +378,7 @@
   font-size: 13px;
   text-anchor: middle;
   paint-order: stroke;
-  stroke: var(--panel2);
+  stroke: var(--panel);
   stroke-width: 6px;
 }
 .nodo {
@@ -374,7 +394,7 @@
   text-anchor: middle;
   dominant-baseline: central;
   font-size: 14.5px;
-  font-weight: 650;
+  font-weight: 600;
 }
 .nodo:hover rect,
 .nodo.sel rect,
@@ -407,8 +427,11 @@
 .detalle {
   min-height: 130px;
   margin-top: 18px;
-  padding-top: 18px;
-  border-top: 2px solid var(--raya);
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  box-shadow: var(--sombra);
 }
 .detalle h2 {
   margin: 0;
@@ -433,8 +456,8 @@
   border-radius: 4px;
 }
 .etiqueta {
-  font-size: 15px;
-  font-weight: 650;
+  color: var(--accent);
+  font: 500 15px var(--mono);
 }
 .etiqueta span {
   margin-left: 12px;
@@ -444,12 +467,16 @@
   font-weight: 500;
 }
 .pregunta {
-  margin: 10px 0 24px;
-  font-size: 26px;
-  font-weight: 700;
-  line-height: 1.28;
-  letter-spacing: -0.01em;
+  margin: 12px 0 24px;
+  font: 600 25px/1.35 var(--serif);
   text-wrap: pretty;
+}
+form[class^="t-"] {
+  padding: 26px 30px 30px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  box-shadow: var(--sombra);
 }
 #caja {
   counter-reset: op;
@@ -480,7 +507,7 @@
   border-radius: 5px;
   background: var(--panel2);
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .t-vf #caja {
   display: grid;
@@ -490,7 +517,7 @@
 .t-vf .op {
   justify-content: center;
   min-height: 84px;
-  font-weight: 650;
+  font-weight: 600;
 }
 .op:not(:disabled):hover {
   border-color: var(--raya);
@@ -525,7 +552,7 @@
 .columnas .op small {
   margin-left: auto;
   font-size: 15px;
-  font-weight: 800;
+  font-weight: 600;
 }
 .numero {
   display: flex;
@@ -537,10 +564,10 @@
 .numero input {
   width: 210px;
   padding: 12px 16px;
-  border: 2px solid var(--raya);
+  border: 1.5px solid var(--raya);
   border-radius: 8px;
   background: var(--panel);
-  font-size: 24px;
+  font: 500 23px var(--mono);
 }
 .resultado {
   margin: 22px 0 10px;
@@ -574,10 +601,8 @@
 }
 .nota b {
   display: block;
-  font-size: 88px;
-  font-stretch: 112%;
-  line-height: 1;
-  letter-spacing: -0.03em;
+  font: 500 76px/1 var(--mono);
+  letter-spacing: -0.05em;
 }
 .nota .barra {
   height: 12px;
@@ -600,9 +625,9 @@
   width: 64px;
   height: 64px;
   margin-bottom: 24px;
-  border-radius: 8px;
+  border-radius: 50%;
   background: var(--gold);
-  color: #15181c;
+  color: #111;
 }
 .sello .i {
   width: 32px;
@@ -625,17 +650,24 @@
   font-size: 18px;
 }
 #res > h2 {
-  margin: 36px 0 0;
-  padding-bottom: 12px;
-  border-bottom: 2px solid var(--raya);
+  margin: 32px 0 14px;
 }
 .hallazgo {
   display: grid;
   grid-template-columns: 190px minmax(0, 1fr);
   gap: 4px 24px;
   margin: 0;
-  padding: 13px 0;
-  border-bottom: 1px solid var(--line);
+  padding: 13px 20px;
+  border: 1px solid var(--line);
+  border-top-width: 0;
+  background: var(--panel);
+}
+#res > h2 + .hallazgo {
+  border-top-width: 1px;
+  border-radius: 10px 10px 0 0;
+}
+.hallazgo:last-child {
+  border-radius: 0 0 10px 10px;
 }
 .hallazgo .cita {
   justify-self: start;
@@ -660,8 +692,11 @@ mark {
   .lista-lec a {
     gap: 14px;
   }
+  form[class^="t-"] {
+    padding: 18px 16px 20px;
+  }
   .pregunta {
-    font-size: 21px;
+    font-size: 20px;
   }
   .op {
     padding: 11px 13px;

@@ -33,13 +33,22 @@ function verInicio(v) {
     n = s.lecciones.filter(l => leida(s, l)).length,
     rep = pendientes(s).length,
     proy = (l, dib, t, x) =>
-      `<a href="#s/050/${l}">${EDIFICIOS[dib]}<strong>${t}</strong><span class="suave">${x}</span></a>`;
+      `<a href="#s/050/${l}"><img src="img/proy-${dib}.jpg" alt="" width="104" height="62"><span><strong>${t}</strong><small>${x}</small></span></a>`;
   v.innerHTML = `<section class="hero"><div><span class="hero-norma">${esc(s.rotulo)}</span><h1>${sig ? esc(sig.t) : "Terminaste estas lecciones"}</h1>
       <p>${sig ? esc(sig.min) : "Ahora toca practicar hasta dominarlas."}</p>
       <div class="fila"><a class="btn" href="#${sig ? `s/${s.id}/${sig.id}` : `p/${s.id}/mixta`}">${sig ? (n ? "Continuar con la lección " + (s.lecciones.indexOf(sig) + 1) : "Empezar desde cero") : "Práctica mixta"} ${ico("flecha")}</a><a class="btn" href="#normas">Elegir otra norma</a></div>
       <div class="hero-av">${barra(n, s.lecciones.length)}<span>${n} de ${s.lecciones.length} lecciones leídas</span></div></div>
       <figure class="unifilar">${UNIFILAR}<figcaption>Toca una parte de la instalación para ver su sección del CNE.</figcaption></figure></section>
-    <div class="marco"><div class="dos"><section><h2>Qué repasar, por norma</h2>${tablaRepaso()}</section>
+    <nav class="franja" aria-label="Normas principales">${[
+      ["cne", "CNE-U", "Código Nacional de<br>Electricidad - Utilización"],
+      ["rm175", "RM 175", "Modificación<br>del CNE"],
+      ["em010", "EM.010", "RNE, instalaciones<br>eléctricas interiores"],
+      ["simbolos", "DGE", "Símbolos gráficos<br>en electricidad"],
+      ["metrados", "OE.5", "Norma Técnica<br>de Metrados"]
+    ]
+      .map(([id, c, t]) => `<a href="#n/${id}"><b>${c}</b><span>${t}</span></a>`)
+      .join("")}</nav>
+    <div class="marco"><div class="dos"><section><h2>Qué repasar, por norma</h2>${tablaRepaso()}<div class="llevar" id="llevar" aria-live="polite"></div></section>
     <section class="hoy"><h2>¿Cuánto tiempo tienes?</h2><p class="suave">${esc(s.rotulo)}. ${rep ? "Primero lo que te toca repasar, luego ejercicios nuevos." : "Sigue el orden de las lecciones."}</p>
       <div class="fila">${[10, 20, 30].map(m => `<a class="btn tiempo" href="#p/${s.id}/min${m}"><b>${m}</b>min</a>`).join("")}</div><strong>Respuestas de esta semana</strong>${graficoSemana()}</section></div>
     <h2>Tus normas, por tema</h2><div class="directorio">${GRUPOS_NORMAS.map(
@@ -51,7 +60,8 @@ function verInicio(v) {
           )
           .join("")}</ul></section>`
     ).join("")}</div>
-    <h2>Demanda según tu proyecto</h2><div class="proyectos">${proy("l6", "vivienda", "Vivienda unifamiliar", "CNE 050-200")}${proy("l7", "departamentos", "Edificio de departamentos", "CNE 050-202")}${proy("l8", "oficinas", "Oficinas, escuelas y hoteles", "CNE 050-204 a 050-210")}</div></div>`;
+    <h2>Demanda según tu proyecto</h2><div class="proyectos">${proy("l6", "vivienda", "Vivienda unifamiliar", "CNE 050-200")}${proy("l7", "edificio", "Edificio de departamentos", "CNE 050-202")}${proy("l8", "oficinas", "Oficinas, escuelas y hoteles", "CNE 050-204 a 050-210")}</div></div>`;
+  pintarLlevar();
 }
 const listaLecciones = s =>
   `<ol class="lista-lec">${s.lecciones

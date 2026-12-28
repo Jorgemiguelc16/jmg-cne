@@ -2,19 +2,21 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="robots" content="noindex, nofollow" />
     <title>JMG - CNE</title>
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231f252c'/%3E%3Cpath d='M36 8 16 36h13l-3 20 22-30H34z' fill='%23ffd200'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0b0c'/%3E%3Cg fill='%23ffc800' transform='translate(-1.56 11.78) scale(.034956)'%3E%3Cpath d='M159 623H307V733H445V285H594V872H159Z'/%3E%3Cpath d='M650 285H824L903 438L826 575L798 521V872H650Z'/%3E%3Cpath d='M1020 287L826 631H920L860 870L1054 551H955Z'/%3E%3Cpath d='M1048 285H1223V872H1075V521H993Z'/%3E%3Cpath d='M1280 285H1761V423H1429V733H1611V656H1508V519H1761V872H1280Z'/%3E%3C/g%3E%3C/svg%3E"
     />
     <script>
       try {
         document.documentElement.dataset.tema = localStorage.getItem("jmg-cne-tema") || "claro";
       } catch (e) {}
     </script>
-    <link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#121417" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="img/icono-192.png" />
     <link rel="stylesheet" href="css/temas.css" />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/aprender.css" />
@@ -51,6 +53,7 @@
     <script src="js/aprender/ejercicios.js"></script>
     <script src="js/aprender/practica.js"></script>
     <script src="js/interfaz/dibujos.js"></script>
+    <script src="js/interfaz/instalar.js"></script>
     <script src="js/interfaz/inicio.js"></script>
     <script src="js/interfaz/normas.js"></script>
     <script src="js/interfaz/progreso.js"></script>

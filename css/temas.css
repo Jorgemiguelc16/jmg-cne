@@ -1,58 +1,92 @@
-/* Tipografía y colores. Amarillo y grafito de JMG sobre blanco */
+/* Tipografía y colores: el estilo «grafito y oro» de JMG Electric */
 @font-face {
-  font-family: Archivo;
-  src: url(../fuentes/archivo.woff2) format("woff2");
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
+  font-family: "IBM Plex Serif";
+  src: url(../fuentes/ibm-plex-serif-600.woff2) format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url(../fuentes/ibm-plex-sans-400.woff2) format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url(../fuentes/ibm-plex-sans-500.woff2) format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url(../fuentes/ibm-plex-sans-600.woff2) format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url(../fuentes/ibm-plex-mono-500.woff2) format("woff2");
+  font-weight: 500;
   font-display: swap;
 }
 :root {
-  --bg: #fff;
+  --bg: #f2f0eb;
   --panel: #fff;
-  --panel2: #f4f5f6;
-  --soft: #fff5c4;
-  --ink: #15181c;
-  --muted: #59616a;
-  --line: #dfe2e5;
-  --raya: #15181c;
-  --gold: #ffd200;
-  --sub: #e0b400;
-  --btn: #15181c;
+  --panel2: #faf8f3;
+  --soft: #fbf2d6;
+  --ink: #1d2228;
+  --muted: #5f656c;
+  --line: #ddd8cc;
+  --raya: #1f252c;
+  --grid: #e5e0d4;
+  --grid2: #eceae1;
+  --gold: #ffc800;
+  --sub: #c48a0a;
+  --accent: #8a5f00;
+  --btn: #1f252c;
   --btn-ink: #fff;
-  --ok: #17693a;
-  --ok-bg: #e4f4e9;
-  --mal: #b3261e;
-  --mal-bg: #fdeceb;
-  --g-carga: #b87a00;
-  --g-circuito: #1d64c0;
-  --g-tramo: #1c7f4c;
-  --lat: #15181c;
-  --lat-ink: #f3f4f5;
-  --lat-muted: #a7aeb6;
-  --lat-line: #2c3138;
-  --letra: Archivo, "Segoe UI", system-ui, sans-serif;
+  --ok: #1d6b38;
+  --ok-bg: #e1f1e7;
+  --mal: #a3271c;
+  --mal-bg: #fbe5e2;
+  --g-carga: #946200;
+  --g-circuito: #22507c;
+  --g-tramo: #22693f;
+  --oscuro: linear-gradient(90deg, #121417 0%, #22272e 55%, #181b20 100%);
+  --lat: linear-gradient(180deg, #181b1f, #121417 55%, #0f1113);
+  --lat-ink: #f0eee8;
+  --lat-muted: #c0c5cb;
+  --lat-line: #2c3036;
+  --marca: linear-gradient(90deg, #b07a06, #ffd200 50%, #b07a06);
+  --sombra: 0 1px 2px rgba(20, 24, 30, 0.05), 0 6px 16px -10px rgba(20, 24, 30, 0.28);
+  --letra: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --serif: "IBM Plex Serif", Georgia, serif;
+  --mono: "IBM Plex Mono", Consolas, monospace;
   color-scheme: light;
 }
 :root[data-tema="gris"] {
-  --bg: #15181c;
-  --panel: #1b1f24;
-  --panel2: #21262c;
-  --soft: #37310f;
-  --ink: #eef0f2;
-  --muted: #a5adb6;
-  --line: #333a42;
-  --raya: #6b747e;
-  --sub: #ffd200;
-  --btn: #ffd200;
-  --btn-ink: #15181c;
-  --ok: #7fd7a0;
-  --ok-bg: #173123;
-  --mal: #ff9f97;
-  --mal-bg: #3d1e1c;
-  --g-carga: #eab52f;
-  --g-circuito: #73aef5;
-  --g-tramo: #5fc78f;
-  --lat: #0e1013;
-  --lat-line: #262b31;
+  --bg: #0e1013;
+  --panel: #16191d;
+  --panel2: #1b1f24;
+  --soft: #2a2512;
+  --ink: #ece8de;
+  --muted: #a9a397;
+  --line: #2f343a;
+  --raya: #6b727a;
+  --grid: #15181c;
+  --grid2: #111417;
+  --sub: #f2b705;
+  --accent: #f3d36b;
+  --btn: #f2b705;
+  --btn-ink: #16181b;
+  --ok: #7fd49a;
+  --ok-bg: #16291c;
+  --mal: #f39a90;
+  --mal-bg: #3a1b19;
+  --g-carga: #f0c04a;
+  --g-circuito: #8fc1f0;
+  --g-tramo: #74d6a0;
+  --oscuro: linear-gradient(90deg, #08090b 0%, #16181c 55%, #0f1114 100%);
+  --sombra: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 16px -10px rgba(0, 0, 0, 0.6);
   color-scheme: dark;
 }

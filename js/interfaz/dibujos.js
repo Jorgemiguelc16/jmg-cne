@@ -1,66 +1,34 @@
-/* Dibujos de la portada: diagrama unifilar con enlaces al CNE y siluetas de proyectos */
+/* Dibujos con el estilo de JMG Electric: logo y diagrama unifilar con enlaces al CNE */
+const LOGO =
+  '<svg class="logo" viewBox="140 265 1640 625" role="img" aria-label="JMG"><path d="M159 623H307V733H445V285H594V872H159Z"/><path d="M650 285H824L903 438L826 575L798 521V872H650Z"/><path d="M1020 287L826 631H920L860 870L1054 551H955Z"/><path d="M1048 285H1223V872H1075V521H993Z"/><path d="M1280 285H1761V423H1429V733H1611V656H1508V519H1761V872H1280Z"/></svg>';
 const UNIFILAR = (() => {
-  // Parte tocable: sección del CNE, zona sensible, rótulo y centro del texto
-  const parte = (id, t, [x, y, w, h], tx, ty, dib = "") =>
-    `<a href="#n/cne/${id}" aria-label="Sección ${id}, ${t}"><rect class="zona" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/>${dib}<text class="num" x="${tx}" y="${ty}">${id}</text><text x="${tx}" y="${ty + 23}">${t}</text></a>`;
-  // Interruptor vertical en x: contacto abierto a la izquierda
-  const llave = x => `<path class="t" d="M${x} 110V140M${x} 178l-17-33M${x} 178V236"/>`;
-  return `<svg viewBox="0 0 800 372" role="group" aria-label="Diagrama unifilar de una instalación, con la sección del CNE que trata cada parte">
-    <rect class="caja" x="296" y="22" width="496" height="186" rx="10"/>
-    ${parte("030", "Conductores", [4, 22, 150, 112], 79, 48, '<path class="t" d="M10 110H178"/>')}
-    ${parte("040", "Conexión", [166, 66, 108, 142], 220, 174, '<path class="t" d="M262 110H334"/><circle class="lleno" cx="220" cy="110" r="37"/><text x="220" y="117" style="font-weight:700">kWh</text>')}
-    ${parte("080", "Protección", [306, 70, 112, 132], 362, 158, '<path class="t" d="M334 110l38-22M378 110H426"/>')}
-    ${parte("050", "Cargas y demanda", [430, 28, 350, 70], 605, 56)}
-    <path class="t gruesa" d="M426 110H770"/>
-    ${llave(450)}${llave(555)}${llave(660)}<path class="t" d="M752 110V262"/>
-    ${parte("170", "Alumbrado", [396, 226, 106, 142], 449, 332, '<circle class="lleno" cx="450" cy="266" r="30"/><path class="t" d="M429 245l42 42M471 245l-42 42"/>')}
-    ${parte("150", "Equipos", [508, 226, 94, 142], 555, 332, '<rect class="lleno" x="526" y="237" width="58" height="58" rx="8"/><path class="t" d="M546 257v18M564 257v18"/>')}
-    ${parte("160", "Motores", [612, 226, 94, 142], 660, 332, '<circle class="lleno" cx="660" cy="266" r="30"/><text x="660" y="275" style="font-size:26px;font-weight:700">M</text>')}
-    ${parte("060", "Tierra", [714, 226, 78, 142], 752, 332, '<path class="t" d="M724 262h56M734 277h36M744 292h16"/>')}
+  // Parte tocable: sección del CNE, zona sensible y rótulo (al costado, o en dos líneas centradas en x)
+  const enlace = (id, t, [x, y, w, h], dentro) =>
+      `<a href="#n/cne/${id}" aria-label="Sección ${id}, ${t}"><rect class="zona" x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/>${dentro}</a>`,
+    lado = (id, t, zona, x, y, dib) =>
+      enlace(id, t, zona, `${dib}<text x="${x}" y="${y}"><tspan class="num">${id}</tspan> ${t}</text>`),
+    salida = (id, t, x, dib) =>
+      enlace(
+        id,
+        t,
+        [x - 54, 292, 108, 104],
+        `${dib}<text class="num centro" x="${x}" y="365">${id}</text><text class="centro" x="${x}" y="388">${t}</text>`
+      ),
+    // Interruptor: aspa y contacto abierto
+    llave = (x, y) =>
+      `<path class="t" d="M${x - 5} ${y - 5}l10 10M${x + 5} ${y - 5}l-10 10M${x - 14} ${y + 5}L${x} ${y + 30}"/>`,
+    circuito = x => `<path class="t" d="M${x} 224V240M${x} 270V306"/>${llave(x, 240)}`;
+  return `<svg viewBox="0 0 560 404" role="group" aria-label="Diagrama unifilar de una instalación, con la sección del CNE que trata cada parte">
+    <path class="t" d="M160 20V62M160 102V146M160 176V224"/><path class="t" stroke-width="4" d="M138 20h44" style="stroke-width:4"/>
+    ${lado("030", "Conductores", [186, 22, 190, 30], 194, 43, "")}
+    ${lado("040", "Conexión y medición", [132, 58, 330, 48], 194, 88, '<circle class="t" cx="160" cy="82" r="20"/><text class="centro" x="160" y="87" style="font-size:14px;font-weight:600">kWh</text>')}
+    ${lado("080", "Protección y control", [132, 126, 330, 54], 194, 162, llave(160, 146))}
+    ${enlace("050", "Cargas y demanda", [330, 188, 216, 44], '<text x="544" y="211" text-anchor="end"><tspan class="num">050</tspan> Cargas y demanda</text>')}
+    <path class="t cobre" d="M34 224H544"/>
+    <path class="t tierra punteada" d="M66 224V322"/>${circuito(196)}${circuito(330)}${circuito(464)}
+    ${salida("060", "Tierra", 66, '<path class="t tierra" d="M48 322h36M54 330h24M60 338h12"/>')}
+    ${salida("170", "Alumbrado", 196, '<circle class="t" cx="196" cy="323" r="17"/><path class="t" d="M184 311l24 24M208 311l-24 24"/>')}
+    ${salida("150", "Equipos", 330, '<circle class="t" cx="330" cy="323" r="17"/><path class="t" d="M313 319h34M313 327h34"/>')}
+    ${salida("160", "Motores", 464, '<circle class="t" cx="464" cy="323" r="17"/><text class="centro" x="464" y="329" style="font-size:17px;font-weight:600">M</text>')}
   </svg>`;
-})();
-const EDIFICIOS = (() => {
-  const r = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`,
-    [MURO, SOMBRA, APAGADA, LUZ] = ["#dfe3e7", "#aeb6bf", "#46505b", "#ffd200"];
-  // Rejilla de ventanas: algunas encendidas, siempre las mismas
-  const ventanas = (x, y, cols, filas, w, h, dx, dy) =>
-    Array.from({ length: cols * filas }, (_, k) => {
-      const i = k % cols,
-        j = (k - i) / cols;
-      return r(x + i * dx, y + j * dy, w, h, (i * 7 + j * 5 + i * j) % 5 < 2 ? LUZ : APAGADA);
-    }).join("");
-  const marco = (t, d) =>
-    `<svg viewBox="0 0 360 200" role="img" aria-label="${t}">${d}${r(0, 180, 360, 20, "#0e1114")}</svg>`;
-  return {
-    vivienda: marco(
-      "Vivienda de dos pisos",
-      r(110, 58, 120, 122, MURO) +
-        r(230, 104, 66, 76, SOMBRA) +
-        r(100, 48, 140, 12, "#fff") +
-        r(224, 96, 82, 10, "#fff") +
-        r(126, 76, 40, 28, LUZ) +
-        r(182, 76, 32, 28, APAGADA) +
-        r(126, 124, 48, 30, LUZ) +
-        r(188, 122, 26, 58, APAGADA) +
-        r(244, 122, 38, 58, APAGADA)
-    ),
-    departamentos: marco(
-      "Edificio de departamentos",
-      r(112, 18, 108, 162, MURO) +
-        r(220, 34, 40, 146, SOMBRA) +
-        r(106, 12, 120, 8, "#fff") +
-        ventanas(124, 30, 4, 6, 15, 14, 23, 22) +
-        ventanas(228, 44, 2, 5, 9, 14, 15, 22) +
-        r(154, 160, 24, 20, LUZ)
-    ),
-    oficinas: marco(
-      "Edificio de oficinas",
-      r(62, 60, 150, 120, SOMBRA) +
-        r(196, 24, 104, 156, MURO) +
-        r(190, 18, 116, 8, "#fff") +
-        ventanas(70, 70, 5, 5, 20, 13, 24, 21) +
-        ventanas(204, 36, 4, 6, 19, 15, 23, 22) +
-        r(232, 164, 32, 16, LUZ)
-    )
-  };
 })();

@@ -9,7 +9,7 @@ body {
   margin: 0;
   display: flex;
   height: 100vh;
-  background: var(--bg);
+  background-color: var(--bg);
   color: var(--ink);
   font: 16px/1.55 var(--letra);
 }
@@ -34,21 +34,18 @@ main:focus {
 h1,
 h2,
 h3 {
-  font-weight: 700;
+  font-family: var(--serif);
+  font-weight: 600;
   line-height: 1.15;
   text-wrap: balance;
 }
 h1 {
   margin: 0;
-  font-size: 38px;
-  font-stretch: 108%;
-  letter-spacing: -0.02em;
+  font-size: 36px;
 }
 h2 {
   margin: 0;
-  font-size: 23px;
-  font-stretch: 105%;
-  letter-spacing: -0.01em;
+  font-size: 22px;
 }
 small {
   font-size: 14px;
@@ -81,7 +78,7 @@ small {
   align-items: center;
   gap: 12px;
   padding: 9px 12px;
-  border-radius: 6px;
+  border-radius: 8px;
   color: var(--lat-muted);
   font-weight: 500;
   text-decoration: none;
@@ -91,40 +88,21 @@ small {
   background: rgba(255, 255, 255, 0.07);
 }
 #lateral a[aria-current] {
-  color: #15181c;
-  background: var(--gold);
-  font-weight: 650;
+  color: #111;
+  background: linear-gradient(90deg, #ffd21f, #ffc400);
+  font-weight: 600;
 }
 #lateral .marca {
-  gap: 12px;
-  margin-bottom: 18px;
-  padding: 2px 8px;
-  color: #fff;
-  background: none;
-}
-.marca .cuadro {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  flex: none;
-  border-radius: 8px;
-  background: var(--gold);
-  color: #15181c;
-}
-.marca .i {
-  fill: currentColor;
-}
-.marca b {
   display: block;
-  font-size: 19px;
-  font-stretch: 112%;
-  line-height: 1.2;
+  margin: 0 0 14px;
+  padding: 4px 12px;
+  background: none;
 }
 .marca small {
   display: block;
+  margin-top: 7px;
   color: var(--lat-muted);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 400;
 }
 .cuenta {
@@ -205,13 +183,37 @@ small {
   flex-direction: column;
 }
 #barra {
+  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 20px;
-  min-height: 60px;
+  min-height: 56px;
   padding: 0 clamp(16px, 3vw, 40px);
-  border-bottom: 1px solid var(--line);
+  background: var(--oscuro);
+  color: #fff;
+}
+#barra::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--marca);
+}
+#barra .btn-ico {
+  border-color: #454c55;
+}
+#barra .btn-ico:hover {
+  border-color: var(--gold);
+}
+.logo {
+  display: block;
+  width: 104px;
+  fill: var(--gold);
+}
+#barra .logo {
+  display: none;
+  width: 48px;
 }
 .migas {
   display: flex;
@@ -219,7 +221,7 @@ small {
   gap: 9px;
   min-width: 0;
   font-size: 15px;
-  color: var(--muted);
+  color: #b9bfc6;
   white-space: nowrap;
 }
 .migas > * {
@@ -232,11 +234,11 @@ small {
   text-decoration: none;
 }
 .migas a:hover {
-  color: var(--ink);
+  color: #fff;
   text-decoration: underline;
 }
 .migas b {
-  color: var(--ink);
+  color: #fff;
   font-weight: 600;
 }
 .migas i {
@@ -258,27 +260,27 @@ small {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  color: var(--muted);
+  color: #b9bfc6;
 }
 .dato b {
-  color: var(--ink);
+  color: #fff;
+  font: 500 15px var(--mono);
 }
 .dato .i {
   width: 18px;
 }
 .dato.viva .i {
-  color: #d9480f;
-  fill: #d9480f33;
+  color: var(--gold);
 }
 .aro {
   width: 22px;
   transform: rotate(-90deg);
   fill: none;
-  stroke: var(--line);
+  stroke: #454c55;
   stroke-width: 4;
 }
 .aro circle + circle {
-  stroke: var(--sub);
+  stroke: var(--gold);
 }
 .btn-ico {
   display: grid;
@@ -299,6 +301,15 @@ small {
   flex: 1;
   overflow: auto;
   container-type: inline-size;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px), linear-gradient(var(--grid2) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid2) 1px, transparent 1px);
+  background-size:
+    80px 80px,
+    80px 80px,
+    16px 16px,
+    16px 16px;
+  background-attachment: local;
 }
 .marco {
   padding: 40px max(clamp(16px, 4cqi, 48px), (100cqi - 1180px) / 2) 80px;
@@ -328,7 +339,7 @@ small {
   min-height: 44px;
   padding: 9px 18px;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: 8px;
   background: var(--panel);
   color: var(--ink);
   font-weight: 600;
@@ -350,7 +361,7 @@ small {
 .btn.fuerte:not(:disabled):hover {
   background: var(--gold);
   border-color: var(--gold);
-  color: #15181c;
+  color: #111;
 }
 .btn:disabled {
   opacity: 0.4;
@@ -366,10 +377,11 @@ small {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--ink);
-  font-weight: 650;
+  color: var(--accent);
+  font: 500 0.94em/1.4 var(--mono);
+  letter-spacing: -0.02em;
   white-space: nowrap;
-  text-decoration: underline 2px var(--sub);
+  text-decoration: underline 1px;
   text-underline-offset: 4px;
 }
 .junto {
@@ -394,6 +406,31 @@ small {
   padding: 12px 20px;
   background: var(--mal-bg);
   color: var(--mal);
+}
+
+/* Aviso de versión nueva */
+#nueva {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  left: 16px;
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  max-width: 430px;
+  margin-left: auto;
+  padding: 12px 12px 12px 18px;
+  border-radius: 10px;
+  background: #1f252c;
+  color: #fff;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+#nueva .btn {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #111;
 }
 
 /* Texto literal de una regla */
@@ -421,7 +458,7 @@ small {
 }
 .norma {
   padding-top: 12px;
-  border-top: 2px solid var(--raya);
+  border-top: 1px solid var(--line);
 }
 .norma p {
   display: flex;
@@ -431,6 +468,8 @@ small {
 }
 .norma p b {
   flex: none;
+  color: var(--accent);
+  font: 500 15px/1.65 var(--mono);
 }
 .norma .n2 {
   margin-left: 20px;
@@ -503,6 +542,10 @@ small {
   .estado-dia .larga,
   .migas .medio-miga {
     display: none;
+  }
+  #barra:not(:has(.migas a)) .logo {
+    display: block;
+    flex: none;
   }
   .marco {
     padding-block: 26px 48px;

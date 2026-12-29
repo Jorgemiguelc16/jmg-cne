@@ -4,7 +4,7 @@ const LOGO =
 const UNIFILAR = (() => {
   // Parte tocable: sección del CNE, zona sensible y rótulo (al costado, o en dos líneas centradas en x)
   const enlace = (id, t, [x, y, w, h], dentro) =>
-      `<a href="#n/cne/${id}" aria-label="Sección ${id}, ${t}"><rect class="zona" x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/>${dentro}</a>`,
+      `<a href="#s/${id}" aria-label="Sección ${id}, ${t}"><rect class="zona" x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/>${dentro}</a>`,
     lado = (id, t, zona, x, y, dib) =>
       enlace(id, t, zona, `${dib}<text x="${x}" y="${y}"><tspan class="num">${id}</tspan> ${t}</text>`),
     salida = (id, t, x, dib) =>

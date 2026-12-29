@@ -1,48 +1,81 @@
-/* Navegación por la dirección: #inicio, #normas, #n/cne (norma), #s/050 (sección), #s/050/l1 (lección), #m/050 (mapa),
-   #t/050 (texto), #p/050/mixta (práctica), #p/todo/repaso, #repaso, #buscar, #progreso */
+/* Navegación por la dirección. id = sección (050), norma (rm111, cne) o «todo»:
+   #inicio, #n/id (norma), #s/id (ruta de estudio), #s/050/l1 (lección), #m/050 y #m/050/completar (mapa),
+   #p/050/mixta (práctica), #k/050 (tarjetas), #r/050 (reto), #e/050 (examen), #t/050 (texto), #repaso, #buscar, #progreso */
 const ir = r => {
   if (location.hash === "#" + r) mostrar();
   else location.hash = r;
 };
-// Norma abierta según la dirección, para marcarla en el menú y en las migas
+const partesRuta = () => (location.hash.slice(1) || "inicio").split("/");
+// Norma abierta según la dirección, para marcarla en el menú y en la ubicación
 function normaAbierta() {
-  const [p, id] = location.hash.slice(1).split("/");
-  return p === "n" ? norma(id) : /^[smtp]$/.test(p) && seccion(id) ? norma(seccion(id).norma) : null;
+  const [p, id] = partesRuta();
+  return /^[nsmtpkre]$/.test(p) ? norma(id) || (seccion(id) && norma(seccion(id).norma)) : null;
 }
 function dibujarLateral() {
-  const h = location.hash.slice(1) || "inicio",
-    rep = pendientes().length,
-    abierta = normaAbierta();
+  const h = partesRuta().join("/"),
+    [, id] = partesRuta(),
+    rep = pendientes().length + tarjetasHoy().length,
+    abierta = normaAbierta(),
+    antes = $("#lateral .arbol")?.scrollTop;
   const a = (r, i, t, si = h === r, n = 0) =>
     `<a href="#${r}"${si ? ' aria-current="page"' : ""}>${ico(i)}<span>${t}</span>${n ? `<b class="cuenta">${n}</b>` : ""}</a>`;
-  const grupo = g => {
-    const ns = NORMAS.filter(n => n.g === g.id);
-    return `<details name="tema"${ns.includes(abierta) || (!abierta && g === GRUPOS_NORMAS[0]) ? " open" : ""}><summary>${esc(g.t)}</summary><div>${ns
-      .map(
-        n =>
-          `<a href="#n/${n.id}"${n === abierta ? ' aria-current="true"' : ""}>${esc(n.corto)}${seccionesDe(n).length ? '<span class="punto" title="Con lecciones"></span>' : ""}</a>`
-      )
-      .join("")}</div></details>`;
-  };
+  const hecha = s => (leidas(s) === s.lecciones.length ? ico("listo") : "");
+  // Dentro del CNE, el menú muestra sus secciones; fuera, las normas por tema
+  const arbol =
+    abierta?.id === "cne"
+      ? `<a class="titulo-arbol" href="#n/cne"${id === "cne" ? ' aria-current="page"' : ""}>CNE Utilización</a>${GRUPOS_CNE.map(
+          (g, i) => {
+            const dentro = g.s.includes(id);
+            return `<details name="tema"${dentro || (id === "cne" && !i) ? " open" : ""}><summary>${esc(g.t)}</summary><div>${g.s
+              .map(
+                k =>
+                  `<a href="#s/${k}"${k === id ? ' aria-current="true"' : ""}><b>${k === "Tablas" ? "Tab." : k}</b><span>${esc(seccion(k).t)}</span>${hecha(seccion(k))}</a>`
+              )
+              .join("")}</div></details>`;
+          }
+        ).join("")}<a class="otras" href="#inicio">${ico("atras")}<span>Todas las normas</span></a>`
+      : GRUPOS_NORMAS.map(
+          g =>
+            `<div class="tema-menu"><small>${esc(g.t)}</small>${NORMAS.filter(n => n.g === g.id)
+              .map(
+                n =>
+                  `<a href="#${rutaNorma(n)}"${n === abierta ? ' aria-current="true"' : ""}><span>${esc(n.corto)}</span></a>`
+              )
+              .join("")}</div>`
+        ).join("");
   $("#lateral").innerHTML =
-    `<a class="marca" href="#inicio">${LOGO}<small>CNE y normas eléctricas</small></a>${a("inicio", "inicio", "Inicio")}${a("normas", "libro", "Normas", /^normas/.test(h))}${a("repaso", "repaso", "Repaso", h === "repaso" || h === "p/todo/repaso", rep)}${a("buscar", "buscar", "Buscar")}${a("progreso", "progreso", "Progreso")}<div class="arbol">${GRUPOS_NORMAS.map(grupo).join("")}</div>`;
+    `<a class="marca" href="#inicio">${LOGO}<small>CNE y normas eléctricas</small></a>${a("inicio", "inicio", "Normas", h === "inicio" || h === "normas")}${a("repaso", "repaso", "Repaso", h === "repaso" || id === "todo", rep)}${a("buscar", "buscar", "Buscar", /^buscar/.test(h))}${a("progreso", "progreso", "Progreso")}<div class="arbol">${arbol}</div>`;
+  const ar = $("#lateral .arbol"),
+    yo = $("[aria-current]", ar);
+  ar.scrollTop = antes || 0;
+  if (yo && (yo.offsetTop < ar.scrollTop || yo.offsetTop + yo.offsetHeight > ar.scrollTop + ar.clientHeight))
+    ar.scrollTop = yo.offsetTop - ar.clientHeight / 2;
   dibujarBarra();
 }
-// Dónde estás: Normas > CNE Utilización > Sección 050 > lección
+// Dónde estás: Normas > CNE Utilización > 050 > Lección 1
+const NOMBRE_PASO = { m: "Mapa", t: "Texto", k: "Tarjetas", r: "Reto", e: "Examen" };
 function migas() {
-  const [p, id, x] = (location.hash.slice(1) || "inicio").split("/"),
+  const [p, id, x] = partesRuta(),
     n = normaAbierta(),
-    s = n && p !== "n" ? seccion(id) : null,
-    l = s && p === "s" && x ? s.lecciones.findIndex(k => k.id === x) + 1 : 0,
-    fijas = { normas: "Normas", repaso: "Repaso", buscar: "Buscar", progreso: "Progreso", p: "Repaso" };
-  if (!n) return `<b>${fijas[p] || "Inicio"}</b>`;
-  const sec = s && s.id !== n.id ? "Sección " + s.id : s && l ? "Lecciones" : "";
-  const partes = [
-    ["normas", "Normas"],
-    ["n/" + n.id, n.corto]
-  ];
-  if (sec) partes.push(["s/" + s.id, sec]);
-  if (l) partes.push(["", "Lección " + l]);
+    s = seccion(id),
+    fijas = { repaso: "Repaso de hoy", buscar: "Buscar", progreso: "Progreso" };
+  if (!n && id !== "todo") return `<b>${fijas[p] || "Normas"}</b>`;
+  const partes =
+    id === "todo"
+      ? [["repaso", "Repaso de hoy"]]
+      : [
+          ["inicio", "Normas"],
+          [rutaNorma(n), n.corto]
+        ];
+  if (s && s.id !== n.id) partes.push(["s/" + s.id, s.id === "Tablas" ? "Tablas" : "Sección " + s.id]);
+  const l = s && x ? s.lecciones.findIndex(k => k.id === x) + 1 : 0,
+    paso =
+      p === "p"
+        ? NOMBRE_SESION[x] || (l ? "Práctica " + l : "Práctica")
+        : p === "s" && l
+          ? "Lección " + l
+          : NOMBRE_PASO[p];
+  if (paso) partes.push(["", paso]);
   // En el celular solo se ven las dos últimas
   const k = partes.length;
   return partes
@@ -72,21 +105,25 @@ function dibujarBarra() {
   };
 }
 function mostrar() {
-  const [p, id, x] = (location.hash.slice(1) || "inicio").split("/"),
+  const [p, id, x] = partesRuta(),
     v = $("#vista"),
-    s = seccion(id);
+    s = seccion(id),
+    n = norma(id),
+    a = ambito(id);
   $("#regla").hidden = true;
-  dibujarLateral();
   if (s) actual(s.id);
-  if (p === "normas") verBiblioteca(v);
-  else if (p === "n" && norma(id)) verNorma(v, norma(id), x);
+  dibujarLateral();
+  if (p === "n" && n) n.id === "cne" ? (seccion(x) ? ir("s/" + x) : verCNE(v)) : verSeccion(v, s);
   else if (p === "repaso") verRepaso(v);
-  else if (p === "buscar") verBuscar(v);
+  else if (p === "buscar") verBuscar(v, id);
   else if (p === "progreso") verProgreso(v);
   else if (p === "s" && s) x ? verLeccion(v, s, x) : verSeccion(v, s);
   else if (p === "m" && s) verMapa(v, s, x);
-  else if (p === "t" && s) verBuscar(v, s);
-  else if (p === "p" && (s || id === "todo")) verPractica(v, s, s ? x || "mixta" : "repaso");
+  else if (p === "t" && s) verTexto(v, s);
+  else if (p === "p" && a) verPractica(v, a, x || (s ? "mixta" : "repaso"));
+  else if (p === "k" && a) verTarjetas(v, a);
+  else if (p === "r" && a) verReto(v, a);
+  else if (p === "e" && a) verExamen(v, a);
   else verInicio(v);
   if (Almacen.falla)
     v.insertAdjacentHTML(
@@ -94,9 +131,8 @@ function mostrar() {
       '<p class="aviso">El navegador no deja guardar tu progreso. Revisa que no estés en modo privado.</p>'
     );
   v.scrollTop = 0;
-  // #normas/seguridad abre la biblioteca en ese tema, y #n/cne/060 señala esa parte del índice
+  // Las direcciones antiguas #normas/tema llevan a ese tema del inicio
   if (p === "normas" && id) $("#g-" + id)?.scrollIntoView();
-  $(".senalada")?.scrollIntoView({ block: "center" });
 }
 document.addEventListener("click", e => {
   const r = e.target.closest("[data-regla]");
@@ -104,10 +140,10 @@ document.addEventListener("click", e => {
     e.preventDefault();
     abrirRegla(r.dataset.regla);
   }
-  if (e.target.closest("[data-cerrar]")) $("#regla").hidden = true;
+  if (e.target.closest("[data-cerrar]")) cerrarPanel();
 });
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") $("#regla").hidden = true;
+  if (e.key === "Escape") cerrarPanel();
 });
 addEventListener("hashchange", mostrar);
 Almacen.leer();

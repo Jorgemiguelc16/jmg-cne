@@ -1,5 +1,5 @@
 /* Escribe en sw.js la lista de archivos de la plataforma y una versión sacada de su contenido («npm run version»).
-   La lista sale de index.html, el manifiesto, los estilos y las fotos que nombran las pantallas. */
+   La lista sale de index.html, el manifiesto, los estilos, los textos de las normas y los símbolos. */
 const fs = require("fs"),
   path = require("path"),
   crypto = require("crypto"),
@@ -15,7 +15,9 @@ function calcular() {
     if (f.endsWith(".css")) halla(texto(f), /url\(\.\.\/([^)]+)\)/g).forEach(x => l.add(x));
     if (f.endsWith(".webmanifest")) JSON.parse(texto(f)).icons.forEach(x => l.add(x.src));
   }
-  fs.readdirSync(path.join(RAIZ, "img")).forEach(f => l.add("img/" + f));
+  // Lo que se carga cuando hace falta también se guarda, para que todo funcione sin internet
+  for (const d of ["js/contenido/textos", "img/simbolos"])
+    fs.readdirSync(path.join(RAIZ, d)).forEach(f => l.add(d + "/" + f));
   const archivos = [...l].sort(),
     h = crypto.createHash("sha256");
   for (const f of archivos) h.update(f).update(/\.(png|jpg|woff2)$/.test(f) ? lee(f) : texto(f));

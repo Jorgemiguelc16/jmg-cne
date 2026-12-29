@@ -16,6 +16,7 @@ function leerNum(s) {
   const t = String(s).replace(/\s/g, "").replace(",", ".");
   return /^-?\d+(\.\d+)?$/.test(t) ? +t : NaN;
 }
+const azar = l => l[Math.floor(Math.random() * l.length)];
 function mezclar(l) {
   const a = [...l];
   for (let i = a.length - 1; i > 0; i--) {
@@ -24,16 +25,14 @@ function mezclar(l) {
   }
   return a;
 }
-// Nombre completo de una referencia: siempre dice de qué norma es
-function nombreRegla(r) {
-  if (r === "EM010-A") return "EM.010, anexo";
-  if (r.startsWith("EM010-")) return "EM.010, art. " + r.slice(6);
-  return "CNE " + r;
-}
 const cita = r => `<button type="button" class="cita" data-regla="${esc(r)}">${esc(nombreRegla(r))}</button>`;
-// **negrita** y [[050-104(3)]]
+// Símbolo de la Norma DGE recortado del PDF. En una pregunta no se dice su nombre
+const simbolo = (c, nombre = "Símbolo del plano") =>
+  `<img class="simb" src="img/simbolos/${c}.png" alt="${esc(nombre)}" />`;
+// **negrita**, [[050-104(3)]] cita y {{09-93-17}} símbolo
 const fmt = s =>
   esc(s)
+    .replace(/\{\{([\d-]+)\}\}/g, (_, c) => simbolo(c))
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
     // el paréntesis y la puntuación van pegados a la cita, para que no queden solos al final de la línea
     .replace(/(\(?)\[\[(.+?)\]\]([).,:;]*)/g, (_, a, r, z) => `<span class="junto">${a}${cita(r)}${z}</span>`);
@@ -42,4 +41,4 @@ const sinTildes = s =>
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
-if (typeof module !== "undefined") module.exports = { num, leerNum, mezclar, fmt, sinTildes };
+if (typeof module !== "undefined") module.exports = { num, leerNum, azar, mezclar, fmt, sinTildes };

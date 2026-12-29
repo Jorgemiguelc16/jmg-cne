@@ -23,11 +23,16 @@ function verProgreso(v) {
   const [d, t] = SECCIONES.map(s => dominio(s)).reduce(([a, b], [x, y]) => [a + x, b + y], [0, 0]),
     it = Object.values(Almacen.d.items),
     ok = it.reduce((a, x) => a + x.ok, 0),
-    tot = ok + it.reduce((a, x) => a + x.mal, 0);
-  v.innerHTML = `<div class="marco"><h1>Tu progreso</h1><ul class="cifras"><li><b>${racha()}</b> días seguidos</li><li><b>${tot}</b> respuestas</li><li><b>${tot ? Math.round((100 * ok) / tot) + " %" : "–"}</b> correctas</li><li><b>${d} de ${t}</b> ejercicios dominados</li></ul>
+    tot = ok + it.reduce((a, x) => a + x.mal, 0),
+    notas = Object.entries(Almacen.d.marcas || {})
+      .filter(([k]) => k.endsWith("-examen"))
+      .map(([k, x]) => [ambito(k.slice(0, -7)), x])
+      .filter(([a]) => a);
+  v.innerHTML = `<div class="marco"><h1>Tu progreso</h1><ul class="cifras"><li><b>${racha()}</b> ${racha() === 1 ? "día seguido" : "días seguidos"}</li><li><b>${tot}</b> respuestas</li><li><b>${tot ? Math.round((100 * ok) / tot) + " %" : "–"}</b> correctas</li><li><b>${d} de ${t}</b> ejercicios dominados</li></ul>
     <p class="suave">Un ejercicio queda dominado cuando lo aciertas en tres repasos espaciados.</p>
     <h2>Respuestas de los últimos 7 días</h2>${graficoSemana("grande")}
-    <h2>Avance por norma</h2>${tablaRepaso()}
+    ${notas.length ? `<h2>Mejores notas</h2><ul class="partes">${notas.map(([a, x]) => `<li><span class="medio"><a href="#${a.volver}"><strong>${esc(a.rotulo)}</strong></a></span><b class="nota-ex">${num(x, 1)} / 20</b><a class="btn" href="#e/${a.id}">Mejorarla</a></li>`).join("")}</ul>` : ""}
+    <h2>Avance por sección</h2>${tablaAvance()}
     <h2>Copia de seguridad</h2><p>Tu progreso se guarda solo en este navegador. Descarga una copia para no perderlo o para llevarlo a otro equipo.</p>
     <div class="fila"><button class="btn" id="bajar">${ico("bajar")} Descargar copia</button><button class="btn" id="subir">${ico("subir")} Recuperar copia</button><input type="file" id="archivo" accept=".json" hidden></div><p id="msj" role="status"></p></div>`;
   $("#bajar").onclick = () => {

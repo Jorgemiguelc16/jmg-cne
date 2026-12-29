@@ -66,12 +66,9 @@ small {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 18px 12px 24px;
-  overflow: auto;
+  padding: 18px 12px 0;
   background: var(--lat);
   color: var(--lat-ink);
-  scrollbar-width: thin;
-  scrollbar-color: var(--lat-line) transparent;
 }
 #lateral a {
   display: flex;
@@ -121,9 +118,56 @@ small {
   color: #fff;
 }
 .arbol {
-  margin-top: 14px;
-  padding-top: 14px;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 14px -12px 0;
+  padding: 14px 12px 20px;
+  overflow: auto;
   border-top: 1px solid var(--lat-line);
+  scrollbar-width: thin;
+  scrollbar-color: var(--lat-line) transparent;
+}
+#lateral .arbol a {
+  gap: 9px;
+  padding: 6px 12px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.tema-menu {
+  margin-bottom: 14px;
+}
+.tema-menu small {
+  display: block;
+  padding: 0 12px 4px;
+  color: #8f969e;
+  font-size: 13px;
+}
+#lateral .arbol .titulo-arbol {
+  color: #fff;
+  font-weight: 600;
+}
+#lateral .arbol .titulo-arbol[aria-current] {
+  color: #111;
+}
+#lateral .arbol .otras {
+  margin-top: 12px;
+  border: 1px solid var(--lat-line);
+}
+.arbol .i {
+  width: 16px;
+  height: 16px;
+}
+.arbol details a b {
+  flex: 0 0 32px;
+  font: 500 14px var(--mono);
+}
+.arbol details a .i {
+  margin-left: auto;
+  color: var(--gold);
+}
+.arbol details a[aria-current] .i {
+  color: #111;
 }
 .arbol summary {
   display: flex;
@@ -133,6 +177,7 @@ small {
   border-radius: 6px;
   font-size: 15px;
   font-weight: 600;
+  line-height: 1.3;
   cursor: pointer;
   list-style: none;
 }
@@ -141,6 +186,7 @@ small {
 }
 .arbol summary::after {
   content: "";
+  flex: none;
   width: 7px;
   height: 7px;
   margin-left: auto;
@@ -153,26 +199,6 @@ small {
 }
 .arbol summary:hover {
   background: rgba(255, 255, 255, 0.07);
-}
-.arbol details > div {
-  margin: 2px 0 8px 14px;
-  border-left: 1px solid var(--lat-line);
-  padding-left: 6px;
-}
-#lateral .arbol a {
-  padding: 6px 10px;
-  font-size: 15px;
-}
-.arbol .punto {
-  width: 8px;
-  height: 8px;
-  margin-left: auto;
-  flex: none;
-  border-radius: 50%;
-  background: var(--gold);
-}
-[aria-current] .punto {
-  background: #15181c !important;
 }
 
 /* Barra superior */
@@ -384,6 +410,22 @@ small {
   text-decoration: underline 1px;
   text-underline-offset: 4px;
 }
+.enlace {
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 15px;
+  text-decoration: underline 1px;
+  text-underline-offset: 4px;
+}
+.enlace:hover {
+  color: var(--ink);
+}
+.simb {
+  height: 1.9em;
+  vertical-align: middle;
+}
 .junto {
   white-space: nowrap;
 }
@@ -471,6 +513,21 @@ small {
   color: var(--accent);
   font: 500 15px/1.65 var(--mono);
 }
+.panel-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 14px 0;
+  font-size: 15px;
+}
+#regla h3 {
+  margin: 22px 0 0;
+  font: 600 16px var(--letra);
+}
+.norma .vi {
+  margin-left: 20px;
+}
 .norma .n2 {
   margin-left: 20px;
 }
@@ -482,6 +539,7 @@ small {
 }
 .norma .aqui {
   background: var(--soft);
+  box-shadow: inset 3px 0 0 var(--sub);
 }
 @media (max-width: 1599px) {
   #regla {
@@ -538,6 +596,12 @@ small {
   }
   .estado-dia {
     gap: 12px;
+  }
+  .migas a {
+    flex: 0 1 auto;
+  }
+  .migas b {
+    flex: none;
   }
   .estado-dia .larga,
   .migas .medio-miga {

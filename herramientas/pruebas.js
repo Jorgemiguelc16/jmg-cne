@@ -7,10 +7,15 @@ const html = fs.readFileSync(path.join(RAIZ, "index.html"), "utf8"),
   js = [...html.matchAll(/<script src="(.+?)"/g)].map(m => m[1]),
   // todo lo que no toca la pantalla, en el orden de index.html
   datos = js.filter(f => /base|calculo|contenido/.test(f)).map(f => fs.readFileSync(path.join(RAIZ, f), "utf8"));
+const { leerTexto, DIR } = require("./texto.js");
 const X = new Function(
   "module",
-  datos.join("\n") + "\nreturn {SECCIONES,NORMAS,GRUPOS_NORMAS,Demanda:Demanda,num,leerNum,avanzar};"
+  datos.join("\n") +
+    `\nordenarSecciones();
+    return {SECCIONES,NORMAS,GRUPOS_NORMAS,GRUPOS_CNE,TEXTO,SIMBOLOS,TABLAS_CNE,FIGURAS,TABLA_2,SECCIONES_MM2,TABLA_16,TABLA_17,
+      Demanda,num,leerNum,avanzar,esProgreso,buscarRegla,nombreRegla,fmt,enTabla};`
 )(undefined);
+for (const f of fs.readdirSync(DIR)) X.TEXTO[f.slice(0, -3)] = leerTexto(f.slice(0, -3));
 let n = 0,
   mal = 0;
 const prueba = (t, f) => {
@@ -77,42 +82,106 @@ prueba("repaso espaciado", () => {
   a = X.avanzar(a, false, f);
   assert.deepStrictEqual([a.caja, a.vence, a.mal], [0, "2026-01-10", 1]);
 });
-for (const s of X.SECCIONES.filter(s => s.lecciones)) {
+prueba("copias de progreso antiguas y nuevas", () => {
+  const v = { lecciones: {}, items: {}, dias: {} };
+  assert.ok(X.esProgreso(v) && X.esProgreso({ ...v, marcas: {}, tarjetas: {} }));
+  assert.ok(!X.esProgreso(null) && !X.esProgreso({ ...v, items: [] }) && !X.esProgreso({ ...v, marcas: 3 }));
+});
+prueba("tablas", () => {
+  for (const a of ["PVC", "XLPE"])
+    for (const [m, c] of Object.entries(X.TABLA_2[a]))
+      c.forEach(l => assert.strictEqual(l.length, X.SECCIONES_MM2.length, a + m));
+  assert.deepStrictEqual(
+    [20, 21, 60, 100].map(x => X.enTabla(X.TABLA_16, x)),
+    [2.5, 4, 6, 10]
+  );
+  assert.deepStrictEqual(
+    [100, 101, 500].map(x => X.enTabla(X.TABLA_17, x)),
+    [10, 16, 95]
+  );
+});
+const todos = X.SECCIONES.flatMap(s => [...s.preguntas, ...s.casos]);
+prueba("identificadores únicos", () => {
+  assert.strictEqual(new Set(todos.map(p => p.id)).size, todos.length);
+  assert.strictEqual(new Set(X.SECCIONES.map(s => s.id)).size, X.SECCIONES.length);
+});
+// Los que ya tienen progreso guardado no pueden desaparecer ni cambiar de nombre
+prueba("identificadores publicados", () => {
+  const pub = require("./ids-publicados.json"),
+    hay = new Set([...todos.map(p => p.id), ...X.SECCIONES.flatMap(s => s.lecciones.map(l => s.id + "-" + l.id))]);
+  assert.deepStrictEqual(
+    pub.filter(i => !hay.has(i)),
+    []
+  );
+});
+// Un error de escritura en un bloque de lección dejaría «undefined» en pantalla
+const TIPOS = ["h", "p", "lista", "tabla", "ojo", "criterio", "ejemplo", "datos", "galeria", "figura"];
+for (const s of X.SECCIONES) {
   const lec = new Set(s.lecciones.map(l => l.id)),
-    citas = [...JSON.stringify(s.lecciones).matchAll(/\[\[((?:\d{3}|EM010)-[^\[\]"]+)\]\]/g)].map(m => m[1]),
-    items = [...s.preguntas, ...s.casos];
+    citas = [...JSON.stringify([s.lecciones, s.preguntas]).matchAll(/\[\[([^\[\]"]+)\]\]/g)].map(m => m[1]);
   s.mapa.nodos.forEach(x => citas.push(...x.r));
   s.preguntas.forEach(p => citas.push(p.r));
-  prueba("identificadores únicos", () => assert.strictEqual(new Set(items.map(p => p.id)).size, items.length));
-  for (const p of items) prueba("lección de " + p.id, () => assert.ok(lec.has(p.l)));
+  s.datos.forEach(d => citas.push(d[2]));
+  prueba("lecciones de " + s.id, () => {
+    assert.ok(s.rotulo && s.t && s.lecciones.length);
+    for (const l of s.lecciones) {
+      assert.ok(l.id && l.t && l.min && l.b.length, l.id);
+      for (const b of l.b)
+        for (const [k, x] of Object.entries(b)) {
+          assert.ok(TIPOS.includes(k) && x, `${l.id}: bloque ${k}`);
+          if (k === "tabla") x.f.forEach(f => assert.strictEqual(f.length, x.c.length, `${l.id}: ${f}`));
+          if (k === "figura") assert.ok(X.FIGURAS[x], x);
+          if (k === "galeria") x.forEach(c => assert.ok(X.SIMBOLOS[c], c));
+          if (k === "datos") x.forEach(d => assert.strictEqual(d.length, 3, l.id));
+        }
+    }
+  });
+  prueba("símbolos de " + s.id, () => {
+    for (const [, c] of JSON.stringify([s.lecciones, s.preguntas]).matchAll(/\{\{([\d-]+)\}\}/g))
+      assert.ok(fs.existsSync(path.join(RAIZ, "img/simbolos", c + ".png")), c);
+  });
+  for (const p of [...s.preguntas, ...s.casos]) prueba("lección de " + p.id, () => assert.ok(lec.has(p.l)));
   for (const p of s.preguntas)
     prueba("forma de " + p.id, () => {
       assert.ok(p.q && p.e && p.r);
-      if (p.k === "vf") assert.strictEqual(typeof p.v, "boolean");
-      else assert.ok(p.o.length > 2 && new Set(p.o.map(String)).size === p.o.length);
+      if (p.k === "vf") return assert.strictEqual(typeof p.v, "boolean");
+      if (p.k === "cla") {
+        const el = Object.values(p.o).flat();
+        assert.ok(Object.keys(p.o).length > 1 && el.length > 2 && new Set(el).size === el.length);
+        return;
+      }
+      assert.ok(["op", "com", "rel", "ord"].includes(p.k), p.k);
+      if (p.k === "com") assert.ok(/_{3,}/.test(p.q));
+      assert.ok(p.o.length > 2 && new Set(p.o.map(String)).size === p.o.length);
+      if (p.k === "rel") assert.strictEqual(new Set(p.o.map(x => x[0])).size, p.o.length);
     });
   for (const c of s.casos)
     prueba("caso " + c.id, () => {
       for (let i = 0; i < 300; i++) {
         const g = c.gen();
         assert.ok(g.v > 0 && Number.isFinite(g.v), "respuesta " + g.v);
-        assert.ok(!/NaN|undefined/.test(g.q + g.pasos), g.q);
-        // el último paso muestra la misma respuesta
-        const dec = g.u === "W" ? 0 : 1;
-        assert.ok(g.pasos.at(-1).includes(X.num(g.v, dec)), `${g.pasos.at(-1)} / ${g.v}`);
-        if (!i) citas.push(g.r);
+        assert.ok(g.q && g.u && g.r && !/NaN|undefined|null/.test(g.q + g.pasos), g.q);
+        // el último paso muestra la misma respuesta, y la pantalla no la redondea más de lo que se acepta
+        assert.ok(
+          [0, 1, 2, 3].some(d => g.pasos.at(-1).includes(X.num(g.v, d))),
+          `${g.pasos.at(-1)} / ${g.v}`
+        );
+        assert.ok(
+          Math.abs(X.leerNum(X.num(g.v, g.v < 10 ? 2 : 1)) - g.v) <= g.v * 0.01 + 1e-9,
+          "se redondea demasiado: " + g.v
+        );
+        citas.push(g.r);
       }
     });
   for (const c of new Set(citas))
-    prueba("cita " + c, () => {
-      const r = X.SECCIONES.flatMap(q => q.reglas).find(
-        r => c.startsWith(r.id) && /^($|[(.])/.test(c.slice(r.id.length))
-      );
-      assert.ok(r, "no existe la regla");
-      const ruta = c.slice(r.id.length);
-      assert.ok(!ruta || r.p.some(p => p.r === ruta), "no existe la subregla");
+    prueba(`cita ${c} en ${s.id}`, () => {
+      assert.notStrictEqual(X.nombreRegla(c), "");
+      if (c.startsWith("T-")) return assert.ok(X.TABLAS_CNE[c.slice(2)], "no existe la tabla");
+      const b = X.buscarRegla(c);
+      assert.ok(b, "no existe la regla");
+      assert.ok(!b.ruta || b.regla.p.some(p => p.r === b.ruta || p.r.startsWith(b.ruta)), "no existe la subregla");
     });
-  prueba("mapa", () => {
+  prueba("mapa de " + s.id, () => {
     const ids = new Set(s.mapa.nodos.map(x => x.id));
     s.mapa.lazos.forEach(([a, b]) => assert.ok(ids.has(a) && ids.has(b), a + b));
   });
@@ -126,10 +195,24 @@ prueba("biblioteca", () => {
     x.partes.forEach(([id, t, pag]) => assert.ok(id && t && pag >= 0 && pag <= x.pags, `${x.id} ${id}: página ${pag}`));
     if (fs.existsSync(dir)) assert.ok(fs.existsSync(path.join(dir, x.archivo)), "no está " + x.archivo);
   }
-  for (const s of X.SECCIONES)
+  // Todas las normas se pueden estudiar, y ninguna sección del CNE queda fuera del orden de estudio
+  X.NORMAS.forEach(x =>
     assert.ok(
-      X.NORMAS.find(x => x.id === s.norma).partes.some(p => p[0] === s.id),
-      s.id + " no está en su norma"
+      X.SECCIONES.some(s => s.norma === x.id),
+      x.id + " sin lecciones"
+    )
+  );
+  const cne = X.SECCIONES.filter(s => s.norma === "cne").map(s => s.id),
+    orden = X.GRUPOS_CNE.flatMap(g => g.s);
+  assert.deepStrictEqual([...cne].sort(), [...orden].sort());
+  for (const x of X.NORMAS.filter(x => x.id !== "cne"))
+    x.partes.forEach(
+      p =>
+        p[4] &&
+        assert.ok(
+          X.TEXTO[x.id].some(r => r[0] === p[4]),
+          `${x.id}: ${p[4]}`
+        )
     );
 });
 js.forEach(f => prueba("existe " + f, () => assert.ok(fs.existsSync(path.join(RAIZ, f)))));

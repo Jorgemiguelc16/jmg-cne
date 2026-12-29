@@ -12,21 +12,30 @@ Página estática (HTML/CSS/JS sin framework ni compilación), con el mismo orde
 
 ## Dónde está cada cosa
 
-| Carpeta              | Contenido                                                                                         |
-| -------------------- | ------------------------------------------------------------------------------------------------- |
-| `js/base/`           | ayudas, progreso y repaso espaciado (`almacen.js`), lista de secciones (`indice.js`)              |
-| `js/calculo/`        | cálculos de la norma, sin pantalla                                                                |
-| `js/contenido/sNNN/` | una carpeta por sección: `reglas` (generado), `lecciones`, `mapa`, `preguntas`, `casos`           |
-| `js/aprender/`       | pantallas de estudio: lección, mapa, tipos de ejercicio, práctica, buscador                       |
-| `fuentes/`           | IBM Plex, las letras de JMG Electric (licencia OFL), guardada aquí para que funcione sin internet |
-| `js/interfaz/`       | inicio, dibujos (unifilar y edificios), biblioteca, progreso, menú y navegación                   |
-| `herramientas/`      | servidor local (puerto 5190), extractor y pruebas                                                 |
+| Carpeta                     | Contenido                                                                                                            |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `js/base/`                  | ayudas, progreso y repaso espaciado (`almacen.js`), citas y textos (`citas.js`), registro de secciones (`indice.js`) |
+| `js/calculo/`               | cálculos de la norma y tablas del CNE, sin pantalla                                                                  |
+| `js/contenido/cne/NNN.js`   | una sección del CNE: lecciones, preguntas, casos y mapa en formato corto (explicado en `indice.js`)                  |
+| `js/contenido/otras/`       | las otras normas, con el mismo formato. `s050/` y `em010/` son las primeras y usan el formato largo                  |
+| `js/contenido/textos/`      | texto literal de cada norma, generado; se carga solo cuando se abre                                                  |
+| `js/aprender/`              | qué se estudia (`ambito.js`), lección por pasos, mapa, ejercicios, práctica, examen y reto, tarjetas, buscador       |
+| `js/interfaz/`              | inicio (elegir la norma), ruta de una sección y página del CNE (`normas.js`), progreso, menú y navegación            |
+| `fuentes/`, `img/simbolos/` | IBM Plex (licencia OFL) y símbolos recortados de la Norma DGE                                                        |
+| `herramientas/`             | servidor local (puerto 5190), extractores y pruebas                                                                  |
 
-## Orden del contenido
+## Orden
 
-Norma → sección → lecciones, mapa, práctica, casos y texto. `js/contenido/normas.js` es la biblioteca (todas las normas y su
-índice con páginas del PDF); `js/base/indice.js`, las secciones que ya se pueden estudiar. Toda cita dice de qué norma es
-(`nombreRegla` en `util.js`): `050-104(3)` es CNE y `EM010-7.1` es EM.010.
+Inicio → norma → (en el CNE, sección) → ruta fija: Aprende, Conecta, Practica, Memoriza, Reto y Examen. `js/contenido/normas.js` es la
+biblioteca: todas las normas por tema, su índice con páginas y `GRUPOS_CNE`, el orden de estudio de las secciones.
+Toda cita dice de qué norma es (`nombreRegla` en `citas.js`): `050-104(3)` es CNE, `EM010-7.1` es EM.010, `T-17` es una tabla.
+
+## Textos
+
+- `npm run extraer` los regenera desde los PDF. DS 002, DS 029 e ITSE son imágenes: se leyeron con reconocimiento de letra y se
+  corrigieron a mano en `arreglos.json` y `textos-copiados.js`; los artículos sin corregir solo muestran título y página.
+- La NTP 399.010-1 tiene derechos reservados (INACAL): se explica con palabras propias, no se publica su texto.
+- En la Tabla 2, XLPE A2 con 3 conductores y 25 mm², el PDF trae 69 A: parece errata. Se deja tal cual y avisado.
 
 ## Estilo y uso sin internet
 
@@ -35,11 +44,10 @@ Norma → sección → lecciones, mapa, práctica, casos y texto. `js/contenido/
 - La plataforma se usa sin internet: nada se carga de otros sitios. Antes de publicar, `npm run version` actualiza `sw.js`;
   sin eso, los equipos con la app instalada no reciben los cambios.
 
-## Agregar una sección
+## Agregar o cambiar contenido
 
-1. CNE: agregarla a `SECCIONES` en `herramientas/extraer-reglas.js`, extraer y contrastar con el PDF. Otra norma: un extractor
-   propio, como `extraer-em010.js`.
-2. Revisar el Anexo B, las tablas citadas y las modificatorias (la RM 175-2008 cambia 010, 020, 060, 120, 380 y el Diagrama 1).
-3. Crear su carpeta en `js/contenido/`, cargarla en `index.html` y en `indice.js` con el mismo id que su parte en `normas.js`.
-4. La NTP 399.010-1 tiene derechos reservados (INACAL): explicar con palabras propias, no publicar su texto.
-5. `npm test`.
+1. Leer la regla en `js/contenido/textos/` y, si hay duda, en la página del PDF. Revisar el Anexo B y las modificatorias (la RM
+   175-2008 cambia 010, 020, 060, 120, 380 y el Diagrama 1).
+2. Escribir en el formato corto. Una norma nueva va además en `normas.js`, `citas.js` (cómo se cita), un extractor e `index.html`.
+3. `npm run version` y `npm test`: revisa citas, casos, tablas, símbolos y que no desaparezcan identificadores publicados
+   (`herramientas/ids-publicados.json`; al publicar preguntas nuevas, agregarlas ahí).

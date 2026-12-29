@@ -1,12 +1,12 @@
 {
   "name": "jmg-cne",
-  "version": "0.3.0",
+  "version": "1.0.0",
   "private": true,
-  "description": "JMG - CNE: plataforma personal para aprender el Código Nacional de Electricidad - Utilización.",
+  "description": "JMG - CNE: plataforma personal para aprender el Código Nacional de Electricidad - Utilización y las normas afines.",
   "scripts": {
     "local": "node herramientas/servidor-local.js",
     "test": "node herramientas/pruebas.js",
     "version": "node herramientas/version.js",
-    "extraer": "node herramientas/extraer-reglas.js && node herramientas/extraer-em010.js"
+    "extraer": "node herramientas/extraer-reglas.js && node herramientas/extraer-em010.js && node herramientas/extraer-otras.js && node herramientas/textos-copiados.js"
   }
 }
